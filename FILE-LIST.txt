@@ -1,22 +1,76 @@
-Portofolio-Michael-Neo3D/
-├── index.html
-├── README-UBAH-DATA.txt
-├── FILE-LIST.txt
-├── css/
-│   ├── base.css
-│   └── sections.css
-├── js/
-│   └── main.js
-├── documents/
-│   └── Michael_Gokma_Tua_Hutajulu_CV_Academy.pdf
-└── images/
-    ├── Michael.jpg
-    ├── tingmo.png
-    ├── galonku.png
-    ├── bintang-serasi.png
-    ├── belajar-sma.png
-    ├── bem-it-del.png
-    ├── jadwal-kuliah.png
-    ├── kelas-trpl.png
-    ├── cert-ai.png
-    └── cert-python.png
+Berkas relatif terhadap folder hasil ekstraksi
+
+FILE-LIST.txt
+README-UBAH-DATA.txt
+base.css
+documents/Michael_Gokma_Tua_Hutajulu_CV_Academy.pdf
+documents/Michael_Gokma_Tua_Hutajulu_CV_EN.docx
+documents/Michael_Gokma_Tua_Hutajulu_CV_EN.pdf
+documents/Michael_Gokma_Tua_Hutajulu_CV_ID.docx
+documents/Michael_Gokma_Tua_Hutajulu_CV_ID.pdf
+documents/Michael_Gokma_Tua_Hutajulu_Portfolio_EN.pdf
+documents/Michael_Gokma_Tua_Hutajulu_Portfolio_ID.pdf
+documents/aws.pdf
+documents/egyic.pdf
+documents/garuda.pdf
+documents/magang.pdf
+documents/osnk.pdf
+images/AI.png
+images/BEM.png
+images/Bintang.png
+images/Bodoni-400Regular.woff2
+images/Bodoni-400Regular_Italic.woff2
+images/DMMono_400Regular.ttf
+images/DMSans_400Regular.ttf
+images/DMSans_700Bold.ttf
+images/Lora_400Regular_Italic.ttf
+images/Michael.jpg
+images/aws-badge.webp
+images/aws.jpg
+images/belajar-sma.png
+images/bem-it-del.png
+images/bintang-serasi.png
+images/bodoni-license.txt
+images/bwf.webp
+images/cert-ai.png
+images/cert-python.png
+images/dawn-mobile.webp
+images/dawn.webp
+images/dm-mono-license.txt
+images/dm-sans-license.txt
+images/egyic.jpg
+images/epsindo.jpg
+images/form-0.webp
+images/form-1.webp
+images/form-2.webp
+images/galonku.png
+images/garuda.jpg
+images/inter-license.txt
+images/inter.woff2
+images/jadwal-kuliah.png
+images/jadwal.png
+images/kelas-trpl.png
+images/kelas.png
+images/lora-license.txt
+images/magang.jpg
+images/manrope-license.txt
+images/manrope.woff2
+images/mark.svg
+images/night-mobile.webp
+images/night.webp
+images/osnk.jpg
+images/pandi-alt.webp
+images/pandi.webp
+images/python.png
+images/simple-icons-license.txt
+images/smartpath.webp
+images/social.jpg
+images/tingmo.png
+index.html
+js/credentials.js
+js/lake.js
+js/main.js
+js/projects.js
+js/sculpture.js
+perbaikan.md
+sections.css

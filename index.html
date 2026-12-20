@@ -1,447 +1,542 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portofolio Michael Gokma Tua Hutajulu   Mobile Developer, Fullstack Developer, dan Software Engineering Student." />
-  <meta name="author" content="Michael Gokma Tua Hutajulu" />
-  <meta name="theme-color" content="#06111d" />
-  <meta property="og:title" content="Michael Gokma Tua Hutajulu   Portfolio" />
-  <meta property="og:description" content="Selected works in mobile development, web systems, backend API, and software engineering." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/Michael.jpg" />
-  <title>Michael Gokma Tua Hutajulu   Portfolio</title>
-  <link rel="icon" href="images/Michael.jpg" />
-  <link rel="stylesheet" href="base.css" />
-  <link rel="stylesheet" href="sections.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
-  <div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-  <div class="background-scene" aria-hidden="true">
-    <span class="bg-orb bg-orb--one"></span>
-    <span class="bg-orb bg-orb--two"></span>
-    <span class="bg-orb bg-orb--three"></span>
-    <span class="bg-grid"></span>
-  </div>
-
-  <header class="site-header" id="siteHeader">
-    <nav class="navbar container" aria-label="Navigasi utama">
-      <a class="brand" href="#hero" aria-label="Kembali ke beranda">
-        <span class="brand-mark">MH</span>
-        <span class="brand-name">Michael Hutajulu</span>
-      </a>
-
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-controls="navMenu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="nav-menu" id="navMenu">
-        <a href="#tentang" class="nav-link">Tentang</a>
-        <a href="#skills" class="nav-link">Skill</a>
-        <a href="#proyek" class="nav-link">Proyek</a>
-        <a href="#pengalaman" class="nav-link">Pengalaman</a>
-        <a href="#sertifikat" class="nav-link">Sertifikat</a>
-        <a href="#kontak" class="nav-link nav-link--accent">Kontak</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <section class="hero section-full" id="hero">
-      <div class="container hero-layout">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span></span> Portfolio • Mobile • Web • Backend</p>
-          <h1>Michael Gokma<br><span>Tua Hutajulu</span></h1>
-          <p class="hero-role"><span id="typewriter">Mobile Developer</span><span class="typing-caret">|</span></p>
-          <p class="hero-description">
-            Mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak yang berfokus pada pengembangan aplikasi mobile, sistem web, backend API, dan produk digital yang menyelesaikan kebutuhan nyata. Saya terbiasa menyusun alur fitur, menghubungkan frontend dengan backend, membuat dokumentasi, dan menjelaskan solusi secara sederhana.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#proyek" class="btn btn-primary magnetic">Lihat Project</a>
-            <a href="documents/Michael_Gokma_Tua_Hutajulu_CV_Academy.pdf" class="btn btn-secondary magnetic" target="_blank" rel="noopener">Buka CV</a>
-          </div>
-
-          <div class="hero-metrics" aria-label="Ringkasan profil">
-            <article class="metric-card depth-card reveal-stagger" data-tilt>
-              <strong data-count="7">0</strong>
-              <span>Project & technical works</span>
-            </article>
-            <article class="metric-card depth-card reveal-stagger" data-tilt>
-              <strong data-count="34">0</strong>
-              <span>Siswa pernah dibimbing</span>
-            </article>
-            <article class="metric-card depth-card reveal-stagger" data-tilt>
-              <strong>2028</strong>
-              <span>Expected graduation</span>
-            </article>
-          </div>
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>Michael Gokma Tua Hutajulu | Mobile &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Software Engineering Technology student at Institut Teknologi Del. Explore Michael’s Flutter apps, web systems, APIs, and project leadership in North Sumatra."
+    />
+    <meta name="author" content="Michael Gokma Tua Hutajulu" />
+    <meta property="og:title" content="Michael Gokma Tua Hutajulu | Software portfolio" />
+    <meta
+      property="og:description"
+      content="Explore my mobile and full-stack projects, from village services to personal finance."
+    />
+    <meta
+      property="og:image"
+      content="https://michaelhutajulu.github.io/Portofolio-Michael-Gokma-Tua-Hutajulu/images/social.jpg"
+    />
+    <meta
+      property="og:url"
+      content="https://michaelhutajulu.github.io/Portofolio-Michael-Gokma-Tua-Hutajulu/"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://michaelhutajulu.github.io/Portofolio-Michael-Gokma-Tua-Hutajulu/" />
+    <link rel="icon" type="image/svg+xml" href="images/mark.svg" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="sections.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Michael Gokma Tua Hutajulu",
+        "url": "https://michaelhutajulu.github.io/Portofolio-Michael-Gokma-Tua-Hutajulu/",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Institut Teknologi Del" },
+        "sameAs": [
+          "https://github.com/michaelhutajulu",
+          "https://www.linkedin.com/in/michael-hutajulu-717953387/"
+        ],
+        "knowsAbout": ["Flutter", "Go", "Web development", "REST APIs"]
+      }
+    </script>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('folio-v4-theme') === 'dark' ? 'dark' : 'light';
+        if (localStorage.getItem('folio-motion') === 'paused')
+          document.documentElement.classList.add('paused');
+        document.documentElement.lang = localStorage.getItem('folio-lang') === 'id' ? 'id' : 'en';
+      } catch {}
+    </script>
+    <script src="js/projects.js" defer></script>
+    <script src="js/credentials.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/sculpture.js" defer></script>
+    <script src="js/lake.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main-content" data-id="Lewati ke konten">Skip to content</a>
+    <header id="siteHeader">
+      <div class="wrap bar">
+        <a href="#hero" class="brand" aria-label="Michael Hutajulu">
+          <img src="images/mark.svg" alt="" width="58" height="40" />
+          <span>Michael Hutajulu</span></a
+        >
+        <nav id="navMenu" aria-label="Main">
+          <a href="#hero" data-id="Beranda">Home</a>
+          <a href="#proyek" data-id="Proyek">Projects</a>
+          <a href="#tentang" data-id="Tentang">About</a>
+          <a href="#pengalaman" data-id="Pengalaman">Experience</a>
+          <a href="#sertifikat" data-id="Sertifikat">Certificates</a>
+          <a class="mobileOnly" href="#kontak" data-id="Kontak">Contact</a>
+        </nav>
+        <div class="bar-tools">
+          <button
+            id="quick"
+            aria-keyshortcuts="Control+K Meta+K"
+            aria-label="Quick search"
+            aria-haspopup="dialog"
+          >
+            <i data-icon="search"></i>
+          </button>
+          <button id="lang" aria-label="Bahasa Indonesia">EN</button>
+          <button id="theme" aria-label="Dark mode"></button>
+          <a class="pill compact dark" href="#kontak"
+            ><span data-id="Hubungi saya">Let's talk</span><i data-icon="ne"></i
+          ></a>
+          <button id="menu" aria-controls="navMenu" aria-expanded="false" aria-label="Menu">
+            <i data-icon="menu"></i>
+          </button>
         </div>
-
-        <aside class="hero-stage reveal reveal-delay-1" aria-label="Visual profil 3D">
-          <div class="stage-shell" data-parallax-card>
-            <div class="orbit orbit--outer" aria-hidden="true"></div>
-            <div class="orbit orbit--inner" aria-hidden="true"></div>
-            <div class="floating-chip floating-chip--top" aria-hidden="true">
-              <strong>Flutter</strong>
-              <span>Mobile UI</span>
-            </div>
-            <div class="floating-chip floating-chip--right" aria-hidden="true">
-              <strong>Golang</strong>
-              <span>REST API</span>
-            </div>
-
-            <article class="profile-panel depth-card" data-tilt data-tilt-strong="true">
-              <div class="profile-glass-layer" aria-hidden="true"></div>
-              <div class="profile-photo-wrap">
-                <img src="images/Michael.jpg" alt="Foto Michael Gokma Tua Hutajulu" />
-              </div>
-              <div class="profile-info">
-                <p class="availability"><span></span> Available for internship</p>
-                <h2>Mobile Developer<br>Fullstack Developer</h2>
-                <p>Software Engineering Student at Institut Teknologi Del.</p>
-              </div>
-            </article>
-          </div>
-        </aside>
       </div>
-    </section>
-
-    <section class="section" id="tentang">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-kicker">01 Tentang Saya</p>
-            <h2 class="section-title">Membangun sistem dari kebutuhan nyata, bukan hanya dari tampilan.</h2>
-          </div>
-          <p class="section-lead">Saya belajar melalui project, dokumentasi, pengujian, dan kerja tim. Fokus saya adalah membuat produk digital yang alurnya jelas, rapi, dan mudah digunakan.</p>
-        </div>
-
-        <div class="about-layout">
-          <article class="about-card depth-card reveal" data-tilt>
-            <p>
-              Saya tertarik pada pengembangan aplikasi mobile dan sistem informasi yang membantu pekerjaan sehari-hari menjadi lebih mudah. Dalam beberapa project, saya terbiasa mengerjakan alur autentikasi, pengajuan layanan, pengaduan, peminjaman fasilitas, dashboard admin, integrasi API, database, dan notifikasi.
+      <div id="progress"></div>
+    </header>
+    <main id="main-content">
+      <section id="hero">
+        <div class="heroBody wrap">
+          <div class="opening">
+            <a class="avatar" href="#tentang" aria-label="Michael Gokma Tua Hutajulu">
+              <span class="headshot"
+                ><span class="portrait"
+                  ><img
+                    src="images/Michael.jpg"
+                    alt="Michael Gokma Tua Hutajulu"
+                    width="1984"
+                    height="2976"
+                    fetchpriority="high" /></span
+                ><span class="online"></span
+              ></span>
+              <span data-id="Terbuka untuk magang">Available for internships</span></a
+            >
+            <h1 aria-label="Michael Gokma Tua Hutajulu">
+              <span class="line"><span>Michael</span></span>
+              <span class="line"
+                ><em>Hutajulu<span>.</span></em></span
+              >
+            </h1>
+            <p class="role" data-id="Pengembang Mobile &amp; Full-Stack">Mobile &amp; Full-Stack Developer</p>
+            <p
+              class="lead"
+              data-id="Saya membuat aplikasi dan API untuk layanan desa dan pencatatan keuangan pribadi."
+            >
+              I build apps and APIs that help people borrow village equipment and track expenses.
             </p>
-            <p>
-              Selain teknis, saya juga belajar mengelola komunikasi tim, menyusun dokumentasi, mempresentasikan progress, dan menjelaskan hal teknis dengan bahasa sederhana. Pengalaman mengajar informatika untuk siswa pemula membantu saya lebih sabar dan lebih jelas dalam menyampaikan ide.
+            <div class="actions">
+              <a href="#proyek" class="pill dark"
+                ><span data-id="Lihat proyek">Explore work</span><i data-icon="down"></i
+              ></a>
+              <a data-cv download class="link cv" href="documents/Michael_Gokma_Tua_Hutajulu_CV_EN.pdf"
+                ><i data-icon="download"></i><span data-id="Unduh CV">Download CV</span></a
+              >
+            </div>
+          </div>
+          <figure id="atelier" aria-label="3D">
+            <div class="artifact">
+              <div class="dial" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="pedestal"></div>
+              <div class="jewel">
+                <img src="images/form-0.webp" width="1000" height="1000" fetchpriority="high" alt="" />
+                <canvas
+                  tabindex="-1"
+                  role="group"
+                  aria-label="3D"
+                  aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home"
+                ></canvas>
+              </div>
+            </div>
+            <figcaption>
+              <button type="button" id="artPrev" class="round" aria-label="Previous form">
+                <i data-icon="prev"></i>
+              </button>
+              <div class="figureLabel">
+                <span class="meta"><b id="formNo" aria-live="polite">01</b> / 03</span
+                ><span class="drag"
+                  ><i data-icon="orbit"></i><span data-id="Geser untuk memutar">Drag to rotate</span></span
+                >
+              </div>
+              <button type="button" id="artNext" class="round" aria-label="Next form">
+                <i data-icon="next"></i>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="wrap hero-foot">
+          <div class="social">
+            <a href="https://github.com/michaelhutajulu" target="_blank" rel="noopener" aria-label="GitHub"
+              ><i data-icon="github"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/michael-hutajulu-717953387/"
+              target="_blank"
+              rel="noopener"
+              aria-label="LinkedIn"
+              ><i data-icon="linkedin"></i
+            ></a>
+            <a href="mailto:mchlhutajulu@gmail.com" aria-label="Email"><i data-icon="mail"></i></a>
+          </div>
+          <a href="#proyek" class="scroll"
+            ><span class="mouse"></span><span data-id="Gulir untuk menjelajah">Scroll to explore</span></a
+          >
+          <div class="locale">
+            <span class="place"
+              ><i data-icon="pin"></i><span data-id="Sumatera Utara, ID">North Sumatra, ID</span
+              ><time id="localTime"></time
+            ></span>
+            <button id="pause" aria-label="Pause" aria-pressed="false"><i data-icon="pause"></i></button>
+          </div>
+        </div>
+      </section>
+      <section id="proyek">
+        <div class="nocturne">
+          <div class="wrap">
+            <div class="section-top">
+              <div>
+                <div class="kicker" data-id="01 / Portofolio">01 / Portfolio</div>
+                <h2><span data-id="Proyek">Selected</span> <em data-id="pilihan">work</em></h2>
+              </div>
+              <div class="projectLinks">
+                <a id="seeAll" href="#archive" class="pill compact"
+                  ><span>View all 10 projects</span><i data-icon="down"></i
+                ></a>
+                <a
+                  class="link"
+                  href="documents/Michael_Gokma_Tua_Hutajulu_Portfolio_EN.pdf"
+                  data-book
+                  target="_blank"
+                  rel="noopener"
+                  ><span data-id="Portofolio PDF">Portfolio PDF</span><i data-icon="ne"></i
+                ></a>
+              </div>
+            </div>
+            <div class="showcase" aria-label="Projects" role="group">
+              <div class="deckbar">
+                <div class="tabs" id="deckTabs"></div>
+                <div class="controls">
+                  <span class="meta" id="slideNo" role="status"></span>
+                  <button id="prev" class="round" aria-label="Previous"><i data-icon="prev"></i></button
+                  ><button id="next" class="round" aria-label="Next"><i data-icon="next"></i></button>
+                </div>
+              </div>
+              <div id="featured"></div>
+            </div>
+          </div>
+        </div>
+        <div id="archive" class="wrap" tabindex="-1">
+          <div class="headingRow">
+            <div class="catalogHead">
+              <h3><span data-id="Semua proyek">All projects</span> <sup id="total">10</sup></h3>
+              <div id="layouts">
+                <button class="round" data-layout="list" aria-label="List" aria-pressed="true">
+                  <i data-icon="list"></i></button
+                ><button class="round" data-layout="grid" aria-label="Grid" aria-pressed="false">
+                  <i data-icon="grid"></i>
+                </button>
+              </div>
+            </div>
+            <div class="search">
+              <i data-icon="search"></i
+              ><input
+                type="search"
+                id="search"
+                maxlength="88"
+                placeholder="Search projects"
+                aria-label="Search projects"
+              /><button class="erase" hidden type="button" aria-label="Clear" data-clear="search">
+                <i data-icon="close"></i>
+              </button>
+            </div>
+          </div>
+          <div class="filterbar">
+            <div id="filters" class="filters"></div>
+            <p class="meta" role="status" id="results"></p>
+          </div>
+          <div id="catalog"></div>
+        </div>
+        <noscript
+          >Enable JavaScript for interactive case studies. The PDF portfolio is also available
+          above.</noscript
+        >
+      </section>
+      <section id="tentang" class="wrap area">
+        <div class="introgrid">
+          <div>
+            <div class="kicker" data-id="02 / Profil">02 / Profile</div>
+            <h2><span data-id="Tentang">About</span> <em data-id="saya">me</em></h2>
+            <figure class="profilePortrait">
+              <span class="portrait"
+                ><img
+                  src="images/Michael.jpg"
+                  width="1984"
+                  height="2976"
+                  alt="Michael Gokma Tua Hutajulu"
+                  loading="lazy"
+              /></span>
+              <figcaption>
+                <span class="online"></span
+                ><span data-id="Terbuka untuk magang">Available for internships</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="bio">
+            <div class="origin" data-id="Sumatera Utara, Indonesia">North Sumatra, Indonesia</div>
+            <h3 data-id="Saya Michael Gokma Tua Hutajulu.">I’m Michael Gokma Tua Hutajulu.</h3>
+            <p
+              data-id="Saya mahasiswa D-IV Teknologi Rekayasa Perangkat Lunak di Institut Teknologi Del, dengan target kelulusan 2028. Saya tertarik pada apa yang terjadi setelah seseorang menekan tombol Kirim."
+            >
+              I study Software Engineering Technology at Institut Teknologi Del, where I expect to graduate in
+              2028. I’m interested in what happens after someone taps Submit.
             </p>
-            <div class="pill-group">
-              <span>Builder Mindset</span><span>Product Thinking</span><span>Team Collaboration</span><span>Clear Communication</span>
+            <p
+              data-id="Di TingMo, warga ingin tahu apakah petugas sudah meninjau permohonan mereka. Di HKBP, bendahara perlu melacak angka bulanan hingga catatan mingguan. Bagian favorit saya adalah menerjemahkan kebutuhan seperti ini menjadi alur yang mudah diikuti."
+            >
+              In TingMo, residents need to know when an officer reviews a request. In HKBP, treasurers need to
+              trace monthly totals back to weekly entries. My favorite part of development is turning needs
+              like these into simple, reliable steps.
+            </p>
+            <div class="actions">
+              <a
+                class="link"
+                data-cv
+                href="documents/Michael_Gokma_Tua_Hutajulu_CV_EN.pdf"
+                target="_blank"
+                rel="noopener"
+                ><span data-id="Baca CV">Read CV</span><i data-icon="ne"></i></a
+              ><a href="https://github.com/michaelhutajulu" class="link" target="_blank" rel="noopener"
+                >GitHub<i data-icon="ne"></i
+              ></a>
             </div>
-          </article>
-
-          <div class="about-mini-grid">
-            <article class="mini-card depth-card reveal reveal-delay-1" data-tilt>
-              <p class="mini-label">Education</p>
-              <h3>Institut Teknologi Del</h3>
-              <p>D-IV Teknologi Rekayasa Perangkat Lunak.</p>
-            </article>
-            <article class="mini-card depth-card reveal reveal-delay-2" data-tilt>
-              <p class="mini-label">Current Focus</p>
-              <h3>Mobile & Backend</h3>
-              <p>Mobile app, backend API, database-backed workflow, testing, dan product flow.</p>
-            </article>
-            <article class="mini-card depth-card reveal reveal-delay-3" data-tilt>
-              <p class="mini-label">Work Style</p>
-              <h3>Reliable Builder</h3>
-              <p>Terstruktur, terbuka terhadap feedback, dan fokus pada solusi yang realistis.</p>
-            </article>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-kicker">02 Skills & Tools</p>
-            <h2 class="section-title">Stack yang saya gunakan untuk membangun sistem.</h2>
-          </div>
-          <p class="section-lead">Skill ditampilkan berdasarkan project yang pernah dikerjakan agar tetap relevan dan mudah dipertanggungjawabkan.</p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-card depth-card reveal" data-tilt>
-            <p class="skill-label">Mobile</p>
-            <h3>Flutter Development</h3>
-            <p>Flutter, Dart, mobile UI, form flow, routing, state management, dan integrasi API.</p>
-          </article>
-          <article class="skill-card depth-card reveal reveal-delay-1" data-tilt>
-            <p class="skill-label">Backend</p>
-            <h3>REST API</h3>
-            <p>Golang/Gin, REST API, JWT authentication, service flow, dan struktur endpoint.</p>
-          </article>
-          <article class="skill-card depth-card reveal reveal-delay-2" data-tilt>
-            <p class="skill-label">Web</p>
-            <h3>Web System</h3>
-            <p>Laravel, PHP, React, HTML, CSS, JavaScript, dashboard admin, dan web publik.</p>
-          </article>
-          <article class="skill-card depth-card reveal" data-tilt>
-            <p class="skill-label">Database</p>
-            <h3>Data Flow</h3>
-            <p>PostgreSQL, MySQL, GORM, relational data flow, dan penyusunan kebutuhan data.</p>
-          </article>
-          <article class="skill-card depth-card reveal reveal-delay-1" data-tilt>
-            <p class="skill-label">Quality</p>
-            <h3>Testing & Docs</h3>
-            <p>Blackbox testing, dokumentasi, presentasi, laporan project, dan evaluasi fitur.</p>
-          </article>
-          <article class="skill-card depth-card reveal reveal-delay-2" data-tilt>
-            <p class="skill-label">Workflow</p>
-            <h3>Tools</h3>
-            <p>Git, GitHub, Postman, Figma, Firebase FCM, VS Code, dan workflow kolaborasi.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="proyek">
-      <div class="container">
-        <div class="project-top reveal">
-          <div class="project-title-block">
-            <p class="section-kicker">03 Selected Projects</p>
-            <h2 class="section-title">Project yang paling mewakili kemampuan saya.</h2>
-            <p class="section-lead">Gunakan filter untuk melihat project berdasarkan kategori. Setiap card dibuat berdasarkan alur dan teknologi yang pernah saya kerjakan.</p>
-          </div>
-          <aside class="project-summary depth-card" data-tilt>
-            <span class="summary-label">Repository</span>
-            <p>Kumpulan project mobile, web, backend, dan team project.</p>
-            <a href="https://github.com/michaelhutajulu" target="_blank" rel="noopener" class="summary-link magnetic">Lihat GitHub <span>→</span></a>
-          </aside>
-        </div>
-
-        <div class="project-toolbar reveal reveal-delay-1" aria-label="Filter project">
-          <div class="filter-group" role="group" aria-label="Pilih kategori project">
-            <button type="button" class="filter-btn active" data-filter="all">Semua</button>
-            <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
-            <button type="button" class="filter-btn" data-filter="web">Web</button>
-            <button type="button" class="filter-btn" data-filter="backend">Backend</button>
-            <button type="button" class="filter-btn" data-filter="team">Team</button>
-          </div>
-          <p class="project-counter" id="projectCounter">Menampilkan semua project</p>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-          <article class="project-card project-card--featured depth-card reveal" data-project-card data-project-categories="mobile backend team" data-tilt>
-            <div class="project-visual project-visual--phone project-visual--green" data-preview="images/tingmo.png" data-preview-title="TingMo Mobile-Based Village Administration System">
-              <span class="project-badge">Featured</span>
-              <div class="phone-frame">
-                <img src="images/tingmo.png" alt="Tampilan aplikasi TingMo" />
+        <div class="toolkit">
+          <h3 data-id="Jelajahi berdasarkan teknologi">Explore by technology</h3>
+          <div id="tools" class="wrap">
+            <div class="ticker">
+              <div id="toolbelt">
+                <div class="toolset">
+                  <button data-tool="Flutter" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Flutter</title>
+                      <path
+                        d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"
+                      /></svg
+                    ><span>Flutter</span></button
+                  ><button data-tool="React" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>React</title>
+                      <path
+                        d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"
+                      /></svg
+                    ><span>React</span></button
+                  ><button data-tool="Go" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Go</title>
+                      <path
+                        d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"
+                      /></svg
+                    ><span>Go</span></button
+                  ><button data-tool="PostgreSQL" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>PostgreSQL</title>
+                      <path
+                        d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"
+                      /></svg
+                    ><span>PostgreSQL</span></button
+                  ><button data-tool="Laravel" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Laravel</title>
+                      <path
+                        d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"
+                      /></svg
+                    ><span>Laravel</span></button
+                  ><button data-tool="Python" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Python</title>
+                      <path
+                        d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"
+                      /></svg
+                    ><span>Python</span></button
+                  ><button data-tool="Node.js" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Node.js</title>
+                      <path
+                        d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"
+                      /></svg
+                    ><span>Node.js</span></button
+                  ><button data-tool="MongoDB" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>MongoDB</title>
+                      <path
+                        d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"
+                      /></svg
+                    ><span>MongoDB</span></button
+                  ><button data-tool="Dart" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>Dart</title>
+                      <path
+                        d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z"
+                      /></svg
+                    ><span>Dart</span></button
+                  ><button data-tool="JavaScript" type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <title>JavaScript</title>
+                      <path
+                        d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"
+                      /></svg
+                    ><span>JavaScript</span>
+                  </button>
+                </div>
               </div>
             </div>
-            <div class="project-content">
-              <div class="tech-list"><span>Flutter</span><span>Golang/Gin</span><span>PostgreSQL</span><span>Laravel</span><span>FCM</span></div>
-              <h3>TingMo Mobile-Based Village Administration System</h3>
-              <p>Sistem informasi dan layanan administrasi desa untuk Desa Tinggir Ni Pasir. Project ini mencakup aplikasi mobile warga, backend API, web admin, pengajuan surat, pengaduan, peminjaman fasilitas, pengumuman, notifikasi, dan tracking status.</p>
-              <ul>
-                <li>Berperan sebagai Project Manager & Developer.</li>
-                <li>Menghubungkan alur mobile, backend, database, dan panel admin.</li>
-                <li>Fokus pada service flow yang mudah dipahami warga dan admin.</li>
-              </ul>
-              <div class="project-actions"><span class="project-link disabled">Repository belum publik</span></div>
-            </div>
-          </article>
-
-          <article class="project-card project-card--featured project-card--reverse depth-card reveal" data-project-card data-project-categories="mobile backend" data-tilt>
-            <div class="project-visual project-visual--phone project-visual--aqua" data-preview="images/galonku.png" data-preview-title="GalonKu   Marketplace Galon Terdekat">
-              <span class="project-badge">Mobile Flow</span>
-              <div class="phone-frame phone-frame--light">
-                <img src="images/galonku.png" alt="Splash screen aplikasi GalonKu" />
-              </div>
-            </div>
-            <div class="project-content">
-              <div class="tech-list"><span>Flutter</span><span>Go Fiber</span><span>PostgreSQL</span><span>Midtrans</span><span>Realtime Flow</span></div>
-              <h3>GalonKu   Marketplace Galon Terdekat</h3>
-              <p>Konsep aplikasi layanan pemesanan galon dengan alur customer, pemilik toko, kurir, pembayaran, dan tracking. Project ini dipakai untuk memperkuat pemahaman service request flow dan sistem mobile-backed.</p>
-              <ul>
-                <li>Menyusun role customer, owner, kurir, dan super admin.</li>
-                <li>Mendesain alur order, produk, lokasi toko, pembayaran, dan pengantaran.</li>
-                <li>Melatih pemodelan fitur marketplace berbasis layanan.</li>
-              </ul>
-              <div class="project-actions"><span class="project-link disabled">Repository belum publik</span></div>
-            </div>
-          </article>
-
-          <article class="project-card depth-card reveal" data-project-card data-project-categories="web team" data-tilt>
-            <div class="project-thumb" data-preview="images/bintang-serasi.png" data-preview-title="UMKM Bintang Serasi Information System"><img src="images/bintang-serasi.png" alt="Website UMKM Bintang Serasi" /></div>
-            <div class="project-content">
-              <div class="tech-list"><span>Laravel</span><span>MySQL</span><span>Web Admin</span></div>
-              <h3>UMKM Bintang Serasi Information System</h3>
-              <p>Sistem informasi berbasis web untuk UMKM lokal, dengan fokus pada struktur informasi, alur fitur, dan kebutuhan pengguna.</p>
-              <div class="project-actions"><a class="project-link" href="https://github.com/michaelhutajulu" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-
-          <article class="project-card depth-card reveal reveal-delay-1" data-project-card data-project-categories="web team" data-tilt>
-            <div class="project-thumb project-thumb--contain" data-preview="images/belajar-sma.png" data-preview-title="Belajar SMA Website"><img src="images/belajar-sma.png" alt="Website pembelajaran SMA" /></div>
-            <div class="project-content">
-              <div class="tech-list"><span>React</span><span>MySQL</span><span>Education Web</span></div>
-              <h3>Belajar SMA Website</h3>
-              <p>Website pembelajaran untuk siswa SMA dengan kontribusi pada halaman Kimia kelas 12, struktur materi, dan penyajian konten belajar yang lebih jelas.</p>
-              <div class="project-actions"><a class="project-link" href="https://github.com/michaelhutajulu" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-
-          <article class="project-card depth-card reveal" data-project-card data-project-categories="web team" data-tilt>
-            <div class="project-thumb" data-preview="images/bem-it-del.png" data-preview-title="Website BEM IT Del"><img src="images/bem-it-del.png" alt="Website BEM IT Del" /></div>
-            <div class="project-content">
-              <div class="tech-list"><span>Web</span><span>Team</span><span>Digital Content</span></div>
-              <h3>Website BEM IT Del</h3>
-              <p>Kontribusi pada kebutuhan digital organisasi melalui dukungan konten, struktur web, dan pengembangan tampilan yang mudah diakses.</p>
-              <div class="project-actions"><a class="project-link" href="https://github.com/michaelhutajulu" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-
-          <article class="project-card depth-card reveal reveal-delay-1" data-project-card data-project-categories="web" data-tilt>
-            <div class="project-thumb" data-preview="images/jadwal-kuliah.png" data-preview-title="Jadwal Kuliah & Weather API"><img src="images/jadwal-kuliah.png" alt="Website jadwal kuliah dan weather API" /></div>
-            <div class="project-content">
-              <div class="tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>API</span></div>
-              <h3>Jadwal Kuliah & Weather API</h3>
-              <p>Website sederhana untuk menampilkan jadwal dan data cuaca menggunakan integrasi API, sekaligus latihan struktur halaman dan JavaScript.</p>
-              <div class="project-actions"><a class="project-link" href="https://github.com/michaelhutajulu" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-
-          <article class="project-card depth-card reveal reveal-delay-2" data-project-card data-project-categories="web" data-tilt>
-            <div class="project-thumb" data-preview="images/kelas-trpl.png" data-preview-title="Website Kelas D4 TRPL 24"><img src="images/kelas-trpl.png" alt="Website kelas D4 TRPL 24" /></div>
-            <div class="project-content">
-              <div class="tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-              <h3>Website Kelas D4 TRPL 24</h3>
-              <p>Website profil kelas untuk memperkenalkan kelas dan teman-teman satu program studi dengan tampilan yang mudah diakses publik.</p>
-              <div class="project-actions"><a class="project-link" href="https://github.com/michaelhutajulu" target="_blank" rel="noopener">GitHub</a></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="pengalaman">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-kicker">04   Experience</p>
-            <h2 class="section-title">Pengalaman yang membentuk cara saya bekerja.</h2>
           </div>
-          <p class="section-lead">Selain project teknis, saya juga aktif mengajar, berorganisasi, dan memimpin kegiatan. Ini membantu saya memahami komunikasi, tanggung jawab, dan kerja tim.</p>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card depth-card" data-tilt>
-              <p class="timeline-meta">Teacher / Mentor • 30+ students</p>
-              <h3>Informatics Extracurricular Teacher</h3>
-              <p>Mengajar konsep dasar informatika dan membantu siswa pemula memahami alur berpikir komputasional, logika, serta cara menyelesaikan masalah secara bertahap.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal reveal-delay-1">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card depth-card" data-tilt>
-              <p class="timeline-meta">Organization Experience • Contributor</p>
-              <h3>BEM IT Del   Department of IPTEK / Digital Development</h3>
-              <p>Berkontribusi pada aktivitas digital development dan pekerjaan berbasis tim dalam organisasi, termasuk diskusi progress, tanggung jawab, dan dukungan konten digital.</p>
-            </div>
-          </article>
-          <article class="timeline-item reveal reveal-delay-2">
-            <span class="timeline-dot"></span>
-            <div class="timeline-card depth-card" data-tilt>
-              <p class="timeline-meta">Leadership / Communication</p>
-              <h3>PKM Socialization Coordinator</h3>
-              <p>Membantu koordinasi kegiatan sosialisasi, mengatur informasi, melakukan follow-up, dan berkomunikasi dengan berbagai pihak agar kegiatan berjalan lebih terarah.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sertifikat">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <p class="section-kicker">05   Certificate</p>
-            <h2 class="section-title">Sertifikat dan pembelajaran yang sudah saya selesaikan.</h2>
+          <div class="toolShortcuts">
+            <span class="flutter"
+              ><button data-tool="Flutter" class="pill">Flutter <i data-icon="ne"></i></button
+            ></span>
+            <span class="terminal"
+              ><button data-tool="backend" class="pill">Backend <i data-icon="ne"></i></button
+            ></span>
           </div>
-          <p class="section-lead">Gambar sertifikat dibuat dengan mode aman agar tidak terpotong. Bagian ini bisa terus ditambahkan ketika sertifikat baru tersedia.</p>
         </div>
-
-        <div class="cert-grid">
-          <article class="cert-card depth-card reveal" data-tilt>
-            <div class="cert-image" data-preview="images/cert-ai.png" data-preview-title="Sertifikat Belajar Dasar AI"><img src="images/cert-ai.png" alt="Sertifikat Dasar AI" /></div>
-            <div class="cert-body">
-              <p class="cert-meta">Dicoding</p>
-              <h3>Belajar Dasar AI</h3>
-              <p>Pembelajaran dasar mengenai konsep kecerdasan buatan dan penerapannya.</p>
-              <span class="project-link disabled">Credential belum disetel</span>
-            </div>
-          </article>
-          <article class="cert-card depth-card reveal reveal-delay-1" data-tilt>
-            <div class="cert-image" data-preview="images/cert-python.png" data-preview-title="Sertifikat Memulai Pemrograman dengan Python"><img src="images/cert-python.png" alt="Sertifikat Python" /></div>
-            <div class="cert-body">
-              <p class="cert-meta">Dicoding</p>
-              <h3>Memulai Pemrograman dengan Python</h3>
-              <p>Pembelajaran dasar Python untuk memahami logika pemrograman dan penulisan kode.</p>
-              <span class="project-link disabled">Credential belum disetel</span>
-            </div>
-          </article>
+        <div class="split" id="skills">
+          <h3 data-id="Keahlian teknis">Technical skills</h3>
+          <div id="skillList"></div>
         </div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="kontak">
-      <div class="container">
-        <div class="contact-shell depth-card reveal" data-tilt>
-          <div class="contact-copy">
-            <p class="section-kicker">06   Contact</p>
-            <h2 class="section-title">Mari terhubung dan bangun sesuatu yang bermanfaat.</h2>
-            <p class="section-lead">Terbuka untuk diskusi magang, kolaborasi project, pengembangan aplikasi mobile/web, atau bertukar cerita tentang software engineering dan product building.</p>
-            <button type="button" class="email-card" id="copyEmail" data-email="mchlhutajulu@gmail.com">
-              <strong>mchlhutajulu@gmail.com</strong>
-              <span>Klik untuk salin email</span>
+        <div class="split" id="notes">
+          <h3 data-id="Catatan teknis">Engineering notes</h3>
+          <div id="noteList"></div>
+        </div>
+        <div class="split">
+          <h3 data-id="Kode sumber">Source code</h3>
+          <div id="sources" class="links"></div>
+        </div>
+      </section>
+      <section class="wrap area journey" id="pengalaman">
+        <div class="introgrid">
+          <div>
+            <div class="kicker" data-id="03 / Perjalanan">03 / Background</div>
+            <h2 data-id="Pengalaman">Experience</h2>
+          </div>
+          <div id="roles"></div>
+        </div>
+        <div class="split">
+          <h3 data-id="Kompetisi &amp; komunitas">Competitions &amp; community</h3>
+          <div id="community"></div>
+        </div>
+      </section>
+      <section class="wrap area" id="sertifikat">
+        <div class="section-top">
+          <div>
+            <div class="kicker" data-id="04 / Pencapaian">04 / Recognition</div>
+            <h2 data-id="Sertifikat">Certificates</h2>
+          </div>
+          <div class="search">
+            <i data-icon="search"></i
+            ><input
+              id="certSearch"
+              type="search"
+              maxlength="80"
+              aria-label="Find certificate"
+              placeholder="Find certificate"
+            /><button class="erase" hidden type="button" aria-label="Clear" data-clear="certSearch">
+              <i data-icon="close"></i>
             </button>
           </div>
-
-          <div class="contact-grid">
-            <a class="contact-card" href="https://wa.me/62895360705332" target="_blank" rel="noopener">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a9.8 9.8 0 0 0-8.4 15L2.5 21.5 7.2 20A9.9 9.9 0 1 0 12 2Zm0 2a7.9 7.9 0 0 1 6.7 12.1A7.9 7.9 0 0 1 7.7 18l-.4-.2-2.1.7.7-2-.3-.4A7.9 7.9 0 0 1 12 4Zm-3.3 4.4c-.2 0-.5.1-.7.4-.2.3-.8.8-.8 2s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.1.8 2.5.6 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3l-1.8-.9c-.3-.1-.5-.1-.7.2l-.7.8c-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.4-.4-.4-.6-.4h-.5Z"/></svg></span>
-              <small>WhatsApp</small><strong>+62 895-3607-05332</strong>
-            </a>
-            <a class="contact-card" href="https://www.linkedin.com/in/michael-hutajulu-717953387/" target="_blank" rel="noopener">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.9 8.8H3.3V21h3.6V8.8ZM5.1 3A2.1 2.1 0 1 0 5 7.2 2.1 2.1 0 0 0 5.1 3ZM21 21h-3.6v-6.3c0-1.6-.6-2.7-2-2.7-1.1 0-1.8.7-2.1 1.4-.1.3-.1.7-.1 1V21H9.6s.1-11.1 0-12.2h3.6v1.7c.5-.8 1.4-2 3.4-2 2.5 0 4.4 1.6 4.4 5.1V21Z"/></svg></span>
-              <small>LinkedIn</small><strong>Michael Hutajulu</strong>
-            </a>
-            <a class="contact-card" href="https://github.com/michaelhutajulu" target="_blank" rel="noopener">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5A3.9 3.9 0 0 1 6.6 8c-.1-.3-.5-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.8-4.7 5 .4.3.8 1 .8 2v3.3c0 .3.2.6.8.5A10 10 0 0 0 12 2Z"/></svg></span>
-              <small>GitHub</small><strong>@michaelhutajulu</strong>
-            </a>
-            <a class="contact-card" href="https://www.instagram.com/kael.htjl/" target="_blank" rel="noopener">
-              <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm4.8-3.4a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg></span>
-              <small>Instagram</small><strong>@kael.htjl</strong>
-            </a>
+        </div>
+        <div class="filterbar">
+          <div id="certFilters" class="filters"></div>
+          <span class="meta" role="status" id="certCount"></span>
+        </div>
+        <div id="certs"></div>
+        <button type="button" class="pill more" id="allCerts" hidden></button>
+      </section>
+      <section id="kontak">
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <div class="wrap contactGrid">
+          <div>
+            <div class="kicker" data-id="05 / Kontak">05 / Contact</div>
+            <h2><span data-id="Mari">Let’s</span> <em data-id="berkenalan.">talk.</em></h2>
+            <p
+              class="reach"
+              data-id="Saya terbuka untuk magang di bidang pengembangan aplikasi mobile, backend, atau full-stack."
+            >
+              I’m open to internships in mobile, backend, and full-stack development.
+            </p>
+            <div class="contactRow">
+              <a href="mailto:mchlhutajulu@gmail.com">mchlhutajulu@gmail.com</a
+              ><button id="copy" class="round" aria-label="Copy email"><i data-icon="copy"></i></button>
+            </div>
+            <span id="message" role="status"></span>
+          </div>
+          <div>
+            <div class="links" id="links"></div>
+            <details id="contactForm">
+              <summary data-id="Tulis email">Draft an email</summary>
+              <form>
+                <label
+                  ><span data-id="Subjek">Subject</span><input name="subject" required maxlength="100"
+                /></label>
+                <label
+                  ><span data-id="Pesan">Message</span
+                  ><textarea name="body" rows="4" required maxlength="1000"></textarea>
+                </label>
+                <button class="pill hot">
+                  <span data-id="Buka aplikasi email">Open email app</span><i data-icon="ne"></i>
+                </button>
+              </form>
+            </details>
           </div>
         </div>
+        <footer class="wrap">
+          <span>© <span id="year">2026</span> Michael Gokma Tua Hutajulu</span><time id="clock"></time
+          ><a href="#hero"><span data-id="Kembali ke atas">Back to top</span><i data-icon="up"></i></a>
+        </footer>
+      </section>
+    </main>
+    <dialog id="study" aria-labelledby="studyTitle">
+      <div class="dialog-bar">
+        <span class="mono" id="dialogLabel"></span
+        ><button data-close aria-label="Close" class="round"><i data-icon="close"></i></button>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p>© <span id="year"></span> Michael Gokma Tua Hutajulu. Built with HTML, CSS, and JavaScript.</p>
-      <a href="#hero">Kembali ke atas</a>
-    </div>
-  </footer>
-
-  <div class="preview-modal" id="previewModal" aria-hidden="true" role="dialog" aria-label="Preview gambar project">
-    <button class="preview-close" id="previewClose" type="button" aria-label="Tutup preview">×</button>
-    <div class="preview-box">
-      <p id="previewTitle">Preview</p>
-      <img id="previewImage" src="" alt="Preview gambar" />
-    </div>
-  </div>
-
-  <script src="js/main.js"></script>
-</body>
+      <div id="inside"></div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="viewerTitle">
+      <div class="dialog-bar">
+        <h3 id="viewerTitle" aria-live="polite"></h3>
+        <button data-close class="round" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="lightbox" tabindex="0"></div>
+      <div id="mediaLinks"></div>
+      <div id="prevProof" hidden>
+        <button class="round" data-move="-1" aria-label="Previous"><i data-icon="prev"></i></button>
+        <span class="meta"></span
+        ><button class="round" data-move="1" aria-label="Next"><i data-icon="next"></i></button>
+      </div>
+    </dialog>
+    <dialog id="finder" aria-labelledby="findTitle">
+      <div class="dialog-bar">
+        <h3 id="findTitle" data-id="Pencarian cepat">Quick search</h3>
+        <button data-close="finder" class="round" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div class="quickInput">
+        <i data-icon="search"></i
+        ><input
+          id="q"
+          autocomplete="off"
+          maxlength="80"
+          type="search"
+          autofocus
+          aria-label="Search"
+          aria-controls="matches"
+        />
+      </div>
+      <div id="matches"></div>
+      <div class="guide">
+        <span data-id="Gunakan tombol panah lalu Enter">Use arrow keys, then Enter</span><kbd>Esc</kbd>
+      </div>
+    </dialog>
+  </body>
 </html>
