@@ -1,432 +1,598 @@
-// A sweep around a closed 3D path. Geometry, normals and occlusion are built
-// once. The GPU handles only rotation and studio lighting on subsequent frames.
+// Canvas instruments. All the characters, pixels and geometric surfaces are drawn locally.
 (() => {
   'use strict';
-  const mount = document.querySelector('#atelier'),
+  const $ = (s) => document.querySelector(s),
     root = document.documentElement;
-  if (!mount) return;
-  const canvas = mount.querySelector('canvas'),
-    poster = mount.querySelector('img');
-  const { sin, cos, sqrt, abs, PI } = Math,
-    TAU = 2 * PI;
-  const norm = (v) => {
-    let m = Math.hypot(...v) || 1;
-    return v.map((n) => n / m);
-  };
-  const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d];
-  const sub = (a, b) => a.map((x, i) => x - b[i]);
-  const offset = (a, b, k) => a.map((x, i) => x + b[i] * k);
-  function path(t, k) {
-    if (k === 0) return [sin(t) + 2 * sin(2 * t), cos(t) - 2 * cos(2 * t), -1.1 * sin(3 * t)];
-    if (k === 1) return [2.27 * cos(t), 2.27 * sin(t), 1.23 * sin(2 * t + 0.7)];
-    return [2.66 * cos(t), 1.59 * sin(2 * t), 1.48 * sin(t)];
-  }
-  const shapes = [
-    { a: 0.725, b: 0.61, corner: 0.18, twist: 1.5, rot: 0.155, scale: 0.235, x: -0.15, y: -0.28, z: -0.38 },
-    { a: 1.17, b: 0.39, corner: 0.145, twist: 1.5, rot: 0.3, scale: 0.246, x: -0.34, y: 0.34, z: -0.5 },
-    { a: 0.74, b: 0.65, corner: 0.23, twist: 1, rot: 0.18, scale: 0.255, x: 0.31, y: -0.24, z: 0.51 },
-  ];
-  function mesh(k) {
-    const info = shapes[k],
-      { a, b, corner: r, twist, rot } = info;
-    const n = 280,
-      ring = [],
-      positions = [],
-      faces = [],
-      normals = [];
-    // Filleted rectangular profile with extra samples over the faces for occlusion.
-    for (let j = 0; j < 4; j++) {
-      const u = ((j + 0.5) * PI) / 2,
-        x = Math.sign(cos(u)) * (a - r),
-        y = Math.sign(sin(u)) * (b - r);
-      for (let i = 0; i <= 7; i++) {
-        const q = ((j + i / 7) * PI) / 2;
-        ring.push([x + r * cos(q), y + r * sin(q), cos(q), sin(q)]);
-      }
-      const q = ((j + 1) * PI) / 2;
-      for (let i = 1; i < 5; i++)
-        ring.push([
-          x * (j % 2 ? 1 : 1 - (2 * i) / 5) + r * cos(q),
-          y * (j % 2 ? 1 - (2 * i) / 5 : 1) + r * sin(q),
-          cos(q),
-          sin(q),
-        ]);
-    }
-    const len = ring.length;
-    let minX = 100,
-      maxX = -100,
-      minY = 100,
-      maxY = -100;
-    for (let i = 0; i <= n; i++) {
-      const t = (TAU * i) / n,
-        p = path(t, k);
-      const f = norm(sub(path(t + 0.001, k), path(t - 0.001, k))),
-        up = norm(cross([0, 0, 1], f)),
-        side = cross(f, up);
-      const ang = twist * t + rot + 0.23 * sin(t * 3),
-        U = offset(
-          up.map((c) => c * cos(ang)),
-          side,
-          sin(ang),
-        ),
-        V = cross(f, U);
-      for (let j = 0; j < len; j++) {
-        const [x, y, nx, ny] = ring[j];
-        const v = offset(offset(p, U, x), V, y);
-        const normal = offset(
-          U.map((c) => c * nx),
-          V,
-          ny,
-        );
-        minX = Math.min(minX, v[0]);
-        maxX = Math.max(maxX, v[0]);
-        minY = Math.min(minY, v[1]);
-        maxY = Math.max(maxY, v[1]);
-        positions.push(v);
-        normals.push(normal);
-        if (i < n) {
-          const l = i * len + j,
-            h = i * len + ((j + 1) % len);
-          faces.push(l, h, l + len, h, h + len, l + len);
-        }
-      }
-    }
-    const verts = [],
-      samples = Array.from({ length: 64 }, (_, i) => path((i * TAU) / 64, k));
-    const shift = twist % 1 === 0 ? 0 : len / 2;
-    for (let l = 0; l < positions.length; l++) {
-      const p = positions[l],
-        j = l % len,
-        i = (l - j) / len;
-      const prev = positions[i ? l - len : (n - 1) * len + ((j + shift) % len)];
-      const next = positions[i === n ? len + ((j + shift) % len) : l + len];
-      const dir = norm(sub(next, prev));
-      const surf = norm(cross(cross(dir, normals[l]), dir));
-      let occ = 0;
-      for (let s = 0; s < samples.length; s++) {
-        const q = samples[s],
-          dx = q[0] - p[0],
-          dy = q[1] - p[1],
-          dz = q[2] - p[2];
-        let dist = dx * dx + dy * dy + dz * dz;
-        const facing = Math.max(0, dx * surf[0] + dy * surf[1] + dz * surf[2] + 0.13);
-        occ += facing / ((dist + 0.01) * sqrt(dist + 0.01));
-      }
-      const [x, y] = ring[j];
-      verts.push(
-        p[0] - (minX + maxX) / 2,
-        p[1] - (minY + maxY) / 2,
-        p[2],
-        ...surf,
-        ...dir,
-        x / a,
-        y / b,
-        1 / (1 + occ * 0.168),
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const motion = () => !reduced.matches && !root.classList.contains('paused');
+  const tr = (english, indo) => (root.lang === 'id' ? indo : english);
+  const crt = $('#crt'),
+    arcade = $('#arcade'),
+    screen = $('#labCanvas'),
+    actions = $('#labActions'),
+    help = $('#labHelp');
+  const main = crt.getContext('2d'),
+    lab = screen.getContext('2d');
+  if (!main || !lab) {
+    root.setAttribute('data-simple', '');
+    for (const b of [$('#invite'), $('#station')]) {
+      b.onclick = () => $('#quick').click();
+      b.setAttribute(
+        'aria-label',
+        (b.textContent.trim() && b.id === 'invite' ? b.textContent.trim() + ' ' : '') +
+          tr('Quick search', 'Pencarian cepat'),
       );
     }
-    return { vertices: new Float32Array(verts), indices: new Uint16Array(faces) };
+    return;
   }
-  const vert = `#version 300 es
-layout(location=0) in vec3 pos;
-layout(location=1) in vec3 normal;
-layout(location=2) in vec3 tangent;
-layout(location=3) in vec3 aux;
-uniform vec3 rot;
-uniform float mag;
-out vec3 N,T,F,P;
-mat3 rotation(vec3 a){
- vec3 s=sin(a),c=cos(a);
- return mat3(c.z,s.z,0., -s.z,c.z,0., 0.,0.,1.)*
-        mat3(c.y,0.,-s.y, 0.,1.,0., s.y,0.,c.y)*
-        mat3(1.,0.,0., 0.,c.x,s.x, 0.,-s.x,c.x);
-}
-void main(){
- mat3 m=rotation(rot);P=m*pos;
- gl_Position=vec4(P.xy*mag,-P.z*.1,1.-P.z*.032);
- N=m*normal;T=m*tangent;F=aux;
-}
-`;
-  const frag = `#version 300 es
-precision highp float;
-in vec3 N,T,F,P;
-uniform vec2 lamp;
-out vec4 outColor;
-float sat(float x){return clamp(x,0.,1.);}
-float box(float x,float width,float soft){return 1.-smoothstep(width-soft,width+soft,abs(x));}
-float lights(vec3 r){
- float x=r.x+.25*r.y+lamp.x,y=r.y-.20*r.z+lamp.y;
- float ambient=.055+.23*sat(r.y+.2);
- float ceiling=box(y-.74,.18,.16)*1.45;
- float floor=box(y+.83,.31,.32)*.66;
- float strips=box(x+.6,.24,.11)*(.58+.34*r.z)+box(x-.65,.06,.04)*1.15;
- float soft=box(x+.1,.25,.19)*box(r.z-.91,.36,.17)*.9;
- return ambient+ceiling+floor+strips+soft+box(y+.32,.04,.035)*.68+box(x+.935,.05,.04)*.42;
-}
-float hash(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
-void main(){
- vec3 n=normalize(N),t=normalize(T);
- vec3 eye=normalize(vec3(0.,0.,31.25)-P);
- vec2 uv=abs(F.xy);
- float face=step(uv.y,uv.x);
- float s=mix(uv.x,uv.y,face);
- float f=s*19.;
- float aa=1.-smoothstep(.19,.62,fwidth(f));
- float theta=6.28318*f;
- float edge=smoothstep(.76,.79,s);
- float wire=box(s-.675,.014,.004)+box(s-.743,.010,.004);
- float metal=clamp(max(face*.96,edge)+wire,0.,1.);
- float flute=(1.-face)*aa*(1.-edge);
- vec3 b=normalize(cross(t,n));
- n=normalize(n+b*(flute*.32*sin(theta)+.035*sin(s*3.14159)));
- float rim=pow(1.-sat(dot(n,eye)),4.);
- vec3 r=reflect(-eye,n);
- float v=lights(r);
- float patina=hash(gl_FragCoord.xy)*.034-.017;
- float shade=sat(dot(n,normalize(vec3(-.52,.94,.28))))*.48+.45;
- float reflectance=pow(max(.005,v),.87);
- vec3 black=vec3(.027,.025,.024)+vec3(.095,.098,.105)*reflectance+rim*vec3(.48,.46,.45);
- black+=flute*vec3(.065,.061,.055)*cos(theta);
- vec3 gold=mix(vec3(.12,.065,.023),vec3(.96,.725,.38),sat(.045+reflectance*.67));
- gold=mix(gold,vec3(1.,.94,.83),smoothstep(1.05,2.32,v));
- gold+=rim*.34+vec3(.082,.07,.03)*shade;
- gold*=.99+.014*sin(s*1110.)*aa;
- vec3 color=mix(black,gold,metal);
- color*=mix(.2,1.13,F.z)*(.88+.14*shade);
- color+=patina*(.27+metal*.8);
- outColor=vec4(color,1.);
-}
-`;
-
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
-  let gl,
-    program,
-    model,
-    number = 0,
-    shown = true,
-    raf = 0,
-    last = 0,
-    time = 0,
-    phase = 1;
-  let drag = null,
-    dx = 0,
-    dy = 0,
-    vx = 0,
-    vy = 0,
-    mx = 0,
-    my = 0,
-    px = 0,
-    py = 0,
-    scroll = 0;
-  let count = document.querySelector('#formNo');
-  function animate() {
-    return !media.matches && !root.classList.contains('paused');
+  $('.noPixel').hidden = true;
+  const pixel = document.createElement('canvas');
+  pixel.width = 192;
+  pixel.height = 120;
+  const p = pixel.getContext('2d'),
+    orange = '#ff7029',
+    bright = '#ffa349',
+    ivory = '#ffedc7',
+    warm = '#ffc26a',
+    shadow = '#b53516',
+    night = '#211d20';
+  const { sin, cos, PI, min, max, floor, round } = Math;
+  function rect(x, y, w, h, c) {
+    p.fillStyle = c;
+    p.fillRect(round(x), round(y), w, h);
   }
-  const meshes = [];
-  function upload() {
-    const data = meshes[number] || (meshes[number] = mesh(number));
-    const v = gl.createBuffer(),
-      e = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, v);
-    gl.bufferData(gl.ARRAY_BUFFER, data.vertices, gl.STATIC_DRAW);
-    for (let j = 0; j < 4; j++) {
-      gl.enableVertexAttribArray(j);
-      gl.vertexAttribPointer(j, 3, gl.FLOAT, false, 48, 12 * j);
+  const alphabet = {
+    A: '0e11111f111111',
+    B: '1e11111e11111e',
+    C: '0f10101010100f',
+    D: '1e11111111111e',
+    E: '1f10101e10101f',
+    F: '1f10101e101010',
+    G: '0f10101311110f',
+    H: '1111111f111111',
+    I: '1f04040404041f',
+    J: '0f02020202120c',
+    K: '11121418141211',
+    L: '1010101010101f',
+    M: '111b1515111111',
+    N: '11191513111111',
+    O: '0e11111111110e',
+    P: '1e11111e101010',
+    Q: '0e11111115120d',
+    R: '1e11111e141211',
+    S: '0f10100e01011e',
+    T: '1f040404040404',
+    U: '1111111111110e',
+    V: '11111111110a04',
+    W: '1111111515150a',
+    X: '11110a040a1111',
+    Y: '11110a04040404',
+    Z: '1f01020408101f',
+    '!': '04040404040004',
+    ',': '00000000000408',
+    '?': '0e110102040004',
+    0: '0e11131519110e',
+    1: '040c040404040e',
+    2: '0e11010204081f',
+    3: '1e01010e01011e',
+    4: '02060a121f0202',
+    5: '1f10101e01011e',
+    6: '0e10101e11110e',
+    7: '1f010204080808',
+    8: '0e11110e11110e',
+    9: '0e11110f01010e',
+    '-': '0000001f000000',
+  };
+  function text(str, cx, y, size, c) {
+    let start = round(cx - ((str.length * 6 - 1) * size) / 2);
+    for (const ch of str) {
+      const rows = alphabet[ch];
+      if (rows)
+        for (let j = 0; j < 7; j++) {
+          let row = parseInt(rows.slice(j * 2, j * 2 + 2), 16);
+          for (let i = 0; i < 5; i++)
+            if (row & (16 >> i)) rect(start + i * size, y + j * size, size, size, c);
+        }
+      start += size * 6;
     }
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, data.indices, gl.STATIC_DRAW);
-    if (model) {
-      gl.deleteBuffer(model.v);
-      gl.deleteBuffer(model.e);
-    }
-    model = { v, e, length: data.indices.length };
   }
-  let uRot, uLamp, uMag;
-  function init() {
-    gl = canvas.getContext('webgl2', {
-      antialias: true,
-      alpha: true,
-      powerPreference: 'low-power',
-      preserveDrawingBuffer: true,
+  function spark(x, y, size, c) {
+    rect(x - size, y, 2 * size + 1, 1, c);
+    rect(x, y - size, 1, 2 * size + 1, c);
+    if (size > 2) rect(x - 1, y - 1, 3, 3, c);
+  }
+  function robot(cx, cy, t, gaze, wave) {
+    const x = round(cx),
+      y = round(cy);
+    // Orange shells, articulated wrist, glass display, pixel highlights.
+    const box = (a, b, w, h, col) => rect(x + a * 2, y + b * 2, w * 2, h * 2, col);
+    const shell = (a, b, w, h, r, col) => {
+      box(a + r, b, w - 2 * r, h, col);
+      box(a, b + r, w, h - 2 * r, col);
+      if (r >= 2) box(a + 1, b + 1, w - 2, h - 2, col);
+    };
+    const blink = t % 4.35 > 4.18,
+      bob = round(sin(t * 3));
+    box(-1, -15, 2, 5, ivory);
+    shell(-2, -17, 4, 4, 1, orange);
+    box(-1, -17, 2, 1, bright);
+    // feet and the little body
+    shell(-7, 9, 5, 4, 1, orange);
+    shell(2, 9, 5, 4, 1, orange);
+    box(-6, 10, 4, 1, bright);
+    box(3, 10, 3, 1, bright);
+    shell(-8, 2, 16, 9, 2, shadow);
+    shell(-7, 2, 14, 8, 1, ivory);
+    box(-6, 4, 12, 2, '#ecac6e');
+    box(-3, 6, 6, 3, night);
+    box(-2, 7, 1, 1, orange);
+    box(0, 7, 2, 1, orange);
+    box(-10, 5, 3, 2, ivory);
+    shell(-12, 6 + bob, 4, 5, 1, orange);
+    box(-12, 7 + bob, 1, 2, bright);
+    box(7, 5, 5, 2, ivory);
+    box(11, 4, 3, 2, ivory);
+    box(13, 2, 2, 3, ivory);
+    const hand = wave ? round(sin(t * 6.3) * 1.6) : 0;
+    shell(12 + hand, -2, 5, 5, 1, orange);
+    box(13 + hand, -3, 1, 2, bright);
+    box(15 + hand, -3, 1, 2, bright);
+    box(16 + hand, -1, 2, 2, orange);
+    // head
+    shell(-13, -7, 4, 7, 1, shadow);
+    shell(9, -7, 4, 7, 1, shadow);
+    box(-13, -6, 2, 4, bright);
+    box(11, -6, 2, 4, orange);
+    shell(-11, -11, 22, 16, 3, shadow);
+    shell(-11, -12, 22, 16, 3, orange);
+    box(-8, -12, 16, 1, bright);
+    box(-9, -11, 5, 1, '#ffcd84');
+    shell(-9, -9, 18, 11, 2, night);
+    box(-7, -9, 14, 1, '#733827');
+    for (let a of [-5, 3]) {
+      if (blink) box(a, -4, 2, 1, bright);
+      else {
+        box(a + gaze, -6, 2, 4, ivory);
+        box(a + gaze, -3, 2, 1, warm);
+      }
+    }
+    box(-2, -3, 1, 1, ivory);
+    box(1, -3, 1, 1, ivory);
+    box(-1, -2, 2, 1, ivory);
+    box(-7, -2, 2, 1, orange);
+    box(5, -2, 2, 1, orange);
+  }
+  const stars = [
+    [23, 23],
+    [47, 40],
+    [29, 67],
+    [7, 54],
+    [60, 13],
+    [144, 26],
+    [158, 55],
+    [167, 69],
+    [181, 37],
+    [134, 70],
+    [51, 74],
+    [16, 86],
+    [173, 88],
+    [132, 13],
+    [33, 48],
+    [155, 12],
+  ];
+  function space(t) {
+    stars.forEach(([x, y], i) => {
+      p.globalAlpha = 0.75 + sin(i * 8 + t * 2.8) * 0.24;
+      spark(
+        x,
+        y + (i % 3 === 1 ? round(1.5 * sin(i + t)) : 0),
+        i % 5 === 0 ? 3 : i % 3 === 1 ? 2 : 0,
+        i % 2 ? ivory : orange,
+      );
     });
-    if (!gl) return;
-    try {
-      program = gl.createProgram();
-      [vert, frag].forEach((src, i) => {
-        const sh = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER);
-        gl.shaderSource(sh, src);
-        gl.compileShader(sh);
-        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh));
-        gl.attachShader(program, sh);
-        gl.deleteShader(sh);
-      });
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
-      gl.useProgram(program);
-      gl.enable(gl.DEPTH_TEST);
-      uRot = gl.getUniformLocation(program, 'rot');
-      uLamp = gl.getUniformLocation(program, 'lamp');
-      uMag = gl.getUniformLocation(program, 'mag');
-      model = null;
-      upload();
-      resize();
-      draw();
-      mount.classList.add('live');
-      canvas.tabIndex = 0;
-      request();
-    } catch (error) {
-      fallback();
-      console.warn(error);
+    p.globalAlpha = 1;
+  }
+  let look = 0,
+    excited = false;
+  function companion(t) {
+    space(t);
+    const y = round(sin(t * 2.8) * 2);
+    robot(95, 50 + y, t, look, true);
+    if (excited) {
+      spark(131, 34, 4, ivory);
+      spark(139, 41, 2, orange);
+    }
+    const words = tr('HELLO, WORLD!', 'HALO, DUNIA!');
+    text(words, 95, 89, 2, bright);
+    if (t % 1.26 < 0.84) rect(round(95 + words.length * 6 + 2), 101, 6, 2, orange);
+  }
+  function pixels(ctx, t, draw) {
+    p.clearRect(0, 0, 192, 120);
+    draw(t);
+    const w = ctx.canvas.width,
+      h = ctx.canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = false;
+    ctx.shadowColor = 'rgba(255,102,23,.64)';
+    ctx.shadowBlur = w * 0.013;
+    ctx.drawImage(pixel, 0, 0, w, h);
+    ctx.shadowBlur = 0;
+  }
+  // A torus projected into the curved display, with lighting varying by depth.
+  let spinX = 0.46,
+    spinY = -0.2,
+    pressed = null,
+    style = 0,
+    rotating = false;
+  function orbit(t) {
+    const w = screen.width,
+      h = screen.height;
+    lab.clearRect(0, 0, w, h);
+    const a = spinX + sin(t * 0.72) * 0.28,
+      b = spinY + t * 0.54;
+    const sa = sin(a),
+      ca = cos(a),
+      sb = sin(b),
+      cb = cos(b);
+    function point(i, j) {
+      const u = (i * 2 * PI) / 56,
+        v = (j * 2 * PI) / 24;
+      const bump = style === 0 ? 1 : 1 + 0.17 * cos(3 * u + 2 * t);
+      const radius = bump + 0.4 * cos(v);
+      let x = radius * cos(u),
+        y = radius * sin(u),
+        z = 0.4 * sin(v) + (style ? 0.5 * sin(3 * u) : 0);
+      const rx = x * cb + z * sb,
+        rz = z * cb - x * sb,
+        ry = y * ca - rz * sa,
+        d = y * sa + rz * ca,
+        k = ((style ? 103 : 117) * 5) / (5 - d);
+      return [w / 2 + k * rx, h / 2 + k * ry, d];
+    }
+    const rows = Array.from({ length: 56 }, (_, i) => Array.from({ length: 24 }, (_, j) => point(i, j)));
+    const mesh = [];
+    for (let i = 0; i < 56; i++)
+      for (let j = 0; j < 24; j++) {
+        const r = rows[i],
+          next = rows[(i + 1) % 56],
+          k = (j + 1) % 24;
+        mesh.push([r[j], next[j], next[k], r[k]]);
+      }
+    mesh.sort((u, v) => u[0][2] - v[0][2]);
+    lab.lineWidth = 1.65;
+    for (const [a, b, c, d] of mesh) {
+      const f = max(0, min(1, 0.54 + a[2] * 0.34));
+      lab.beginPath();
+      lab.moveTo(a[0], a[1]);
+      lab.lineTo(b[0], b[1]);
+      lab.lineTo(c[0], c[1]);
+      lab.lineTo(d[0], d[1]);
+      lab.closePath();
+      lab.fillStyle = 'rgb(32,22,19)';
+      lab.fill();
+      lab.strokeStyle = `rgb(${round(113 + 142 * f)},${round(54 + 117 * f)},${round(11 + 77 * f)})`;
+      lab.stroke();
     }
   }
-  function fallback() {
-    gl = null;
-    mount.classList.remove('live');
-    canvas.tabIndex = -1;
+  // Star catch. One round lasts 25 seconds, and never starts automatically.
+  let play = 'idle',
+    caught = 0,
+    elapsed = 0,
+    spawn = 0,
+    player = 96,
+    goal = 96,
+    drops = [],
+    keys = new Set(),
+    best = 0,
+    seq = 0;
+  try {
+    best = Number(localStorage.getItem('folio-stars')) || 0;
+  } catch {}
+  function tickGame(dt) {
+    elapsed += dt;
+    spawn -= dt;
+    if (elapsed >= 25) {
+      play = 'end';
+      best = max(best, caught);
+      try {
+        localStorage.setItem('folio-stars', String(best));
+      } catch {}
+      showGameControls(actions.contains(document.activeElement));
+      $('#labStatus').textContent = tr('Stars caught ', 'Bintang terkumpul ') + caught;
+      return;
+    }
+    const dx = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
+    if (dx) goal = player + dx * dt * 105;
+    goal = max(13, min(179, goal));
+    player += Math.sign(goal - player) * min(Math.abs(goal - player), dt * 140);
+    if (spawn <= 0) {
+      seq++;
+      drops.push({ x: 15 + ((seq * 47 + floor(Math.random() * 35)) % 161), y: 1 });
+      spawn = 0.86 - elapsed * 0.014;
+    }
+    drops = drops.filter((o) => {
+      o.y += dt * (39 + elapsed * 1.37);
+      if (o.y >= 87 && o.y <= 104 && Math.abs(o.x - player) < 12) {
+        caught++;
+        return false;
+      }
+      return o.y < 122;
+    });
   }
-  let quality = 1,
-    slowFrames = 0;
-  function resize() {
-    if (!gl) return;
-    const size = Math.max(
-      1,
-      Math.ceil(
-        Math.min(1152, canvas.clientWidth * Math.min(Math.max(1.35, devicePixelRatio), 1.75)) * quality,
-      ),
-    );
-    if (canvas.width === size && canvas.height === size) return;
-    canvas.width = canvas.height = size;
-    gl.viewport(0, 0, size, size);
-    request();
+  function game() {
+    if (play === 'idle' || play === 'end') {
+      space(0);
+      text(
+        play === 'idle' ? tr('STAR CATCH', 'PANEN BINTANG') : tr('SCORE ', 'SKOR ') + caught,
+        96,
+        35,
+        2,
+        bright,
+      );
+      text(tr('BEST ', 'REKOR ') + best, 96, 65, 1, ivory);
+    } else {
+      text(String(Math.ceil(25 - elapsed)) + ' S', 26, 6, 1, ivory);
+      text(String(caught), 165, 6, 1, bright);
+      for (const o of drops) spark(o.x, o.y, 3, warm);
+      if (play === 'pause') text(tr('PAUSED', 'JEDA'), 96, 50, 2, bright);
+    }
+    const x = round(player);
+    rect(x - 11, 98, 22, 11, orange);
+    rect(x - 9, 96, 18, 14, orange);
+    rect(x - 8, 99, 16, 8, night);
+    rect(x - 5, 101, 2, 4, ivory);
+    rect(x + 3, 101, 2, 4, ivory);
+    rect(x - 1, 104, 2, 1, bright);
+    rect(x - 8, 110, 4, 2, ivory);
+    rect(x + 4, 110, 4, 2, ivory);
   }
-  function draw() {
-    if (!gl) return;
-    const o = shapes[number],
-      ease = 1 - phase;
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform3f(
-      uRot,
-      o.x + dx + sin(time * 0.48) * 0.18 + py * 0.12 + scroll * 0.38,
-      o.y + dy + sin(time * 0.29) * 0.32 + px * 0.14 + ease * 0.92,
-      o.z + sin(time * 0.25) * 0.125 - ease * 0.55,
-    );
-    gl.uniform1f(uMag, o.scale * (1 - ease * 0.26));
-    gl.uniform2f(uLamp, px * 0.16, py * 0.12);
-    gl.drawElements(gl.TRIANGLES, model.length, gl.UNSIGNED_SHORT, 0);
-  }
+  let tab = 0,
+    frame = 0,
+    visible = true,
+    stamp = 0,
+    clock = 0,
+    orbitTime = 0;
   function request() {
-    if (gl && shown && !document.hidden && !document.body.classList.contains('locked') && !raf)
-      raf = requestAnimationFrame(loop);
+    if (!frame && !document.hidden) frame = requestAnimationFrame(loop);
   }
-  function loop(now) {
-    raf = 0;
-    if (!gl || !shown || document.hidden) return;
-    // Keep the frame budget for direct manipulation on slower GPUs.
-    if (animate() && !drag && quality > 0.57 && last > 0) {
-      slowFrames = now - last > 32 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-      if (slowFrames >= 14) {
-        quality *= 0.74;
-        slowFrames = 0;
-        resize();
-      }
-    }
-    const dt = Math.min(0.065, (now - last) / 1000);
-    last = now;
-    if (animate()) {
-      if (!drag) {
-        time += dt;
-        dx += vx * dt;
-        dy += vy * dt;
-        vx *= Math.exp(-5 * dt);
-        vy *= Math.exp(-5 * dt);
-      }
-      px += (mx - px) * (1 - Math.exp(-5 * dt));
-      py += (my - py) * (1 - Math.exp(-5 * dt));
-      phase = 1 - (1 - phase) * Math.exp(-6 * dt);
-    } else phase = 1;
-    draw();
-    if (animate() && !drag) request();
-  }
-  function switchShape(delta) {
-    number = (number + shapes.length + delta) % shapes.length;
-    if (count) count.textContent = '0' + (number + 1);
-    poster.src = 'images/form-' + number + '.webp';
-    dx = dy = vx = vy = time = 0;
-    phase = animate() ? 0 : 1;
-    if (gl) {
-      upload();
+  function loop(ms) {
+    frame = 0;
+    const active = arcade.open
+      ? tab === 0
+        ? rotating && !pressed
+        : tab === 1
+          ? play === 'running'
+          : motion()
+      : visible && motion() && !document.body.classList.contains('locked');
+    const delta = min(0.065, (ms - stamp) / 1000);
+    if (active && delta < 1 / 36) {
       request();
-    } else if (animate())
-      poster.animate([{ opacity: 0.2, transform: 'scale(.88) rotate(-12deg)' }, {}], {
-        duration: 550,
-        easing: 'cubic-bezier(.2,.7,.1,1)',
-      });
+      return;
+    }
+    stamp = ms;
+    if (active) clock += delta;
+    if (arcade.open) {
+      if (tab === 0) {
+        if (active) orbitTime += delta;
+        orbit(orbitTime);
+      }
+      if (tab === 1) {
+        if (active) tickGame(delta);
+        pixels(lab, clock, game);
+      }
+      if (tab === 2) pixels(lab, clock, companion);
+    } else if (visible) pixels(main, clock, companion);
+    if (active) request();
   }
-  document.getElementById('artPrev').onclick = () => switchShape(-1);
-  document.getElementById('artNext').onclick = () => switchShape(1);
-  canvas.addEventListener('pointerdown', (e) => {
-    if (!gl || !e.isPrimary || e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, t: e.timeStamp };
-    vx = vy = 0;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!drag || !e.isPrimary) return;
-    const ratio = 4.4 / canvas.clientWidth,
-      dt = Math.max(12, e.timeStamp - drag.t) / 1000;
-    let a = (e.clientY - drag.y) * ratio,
-      b = (e.clientX - drag.x) * ratio;
-    dx += a;
-    dy += b;
-    vx = Math.max(-4, Math.min(4, a / dt));
-    vy = Math.max(-4, Math.min(4, b / dt));
-    drag = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+  function control(name, fn, focus = false) {
+    const b = document.createElement('button');
+    b.className = 'pill compact';
+    b.textContent = name;
+    b.onclick = fn;
+    actions.append(b);
+    if (focus) b.focus({ preventScroll: true });
+    return b;
+  }
+  function showGameControls(focus = false) {
+    actions.replaceChildren();
+    const button = control(
+      play === 'running'
+        ? tr('Pause', 'Jeda')
+        : play === 'pause'
+          ? tr('Resume', 'Lanjut')
+          : play === 'idle'
+            ? tr('Start', 'Mulai')
+            : tr('Play again', 'Main lagi'),
+      () => {
+        if (play === 'running') play = 'pause';
+        else {
+          if (play !== 'pause') {
+            caught = elapsed = spawn = seq = 0;
+            player = goal = 96;
+            drops = [];
+          }
+          play = 'running';
+          stamp = performance.now();
+        }
+        showGameControls(true);
+        request();
+      },
+      focus,
+    );
+    button.classList.add('primary');
+    for (const [dir, sign] of [
+      ['ArrowLeft', '←'],
+      ['ArrowRight', '→'],
+    ]) {
+      const b = control(sign, () => {
+        if (play === 'running') goal += dir === 'ArrowLeft' ? -15 : 15;
+        request();
+      });
+      b.setAttribute(
+        'aria-label',
+        dir === 'ArrowLeft' ? tr('Move left', 'Ke kiri') : tr('Move right', 'Ke kanan'),
+      );
+      b.onpointerdown = (e) => {
+        keys.add(dir);
+        b.setPointerCapture(e.pointerId);
+      };
+      b.onlostpointercapture = () => keys.delete(dir);
+    }
+  }
+  function channel(n) {
+    tab = n;
+    keys.clear();
+    pressed = null;
+    if (play === 'running') play = 'pause';
+    actions.replaceChildren();
+    document
+      .querySelectorAll('[data-level]')
+      .forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    screen.setAttribute('aria-label', document.querySelector('[data-level="' + n + '"]').textContent.trim());
+    if (n === 0) {
+      help.textContent = tr(
+        'Drag the mesh or use the arrow keys to rotate it.',
+        'Seret bentuk atau gunakan tombol panah untuk memutarnya.',
+      );
+      const label = () => (rotating ? tr('Pause', 'Jeda') : tr('Rotate', 'Putar'));
+      const b = control(label(), () => {
+        rotating = !rotating;
+        b.textContent = label();
+        request();
+      });
+      control(tr('Change shape', 'Ganti bentuk'), () => {
+        style = 1 - style;
+        request();
+      });
+      control(tr('Reset', 'Atur ulang'), () => {
+        spinX = 0.46;
+        spinY = -0.2;
+        orbitTime = 0;
+        style = 0;
+        request();
+      });
+    } else if (n === 1) {
+      help.textContent = tr(
+        'Catch the falling stars in 25 seconds. Drag, tap, or use the left and right arrow keys.',
+        'Tangkap bintang selama 25 detik. Geser, ketuk, atau gunakan tombol panah kiri dan kanan.',
+      );
+      showGameControls();
+    } else {
+      help.textContent = tr(
+        'Move your pointer or touch the screen to get a wave.',
+        'Gerakkan kursor atau sentuh layar untuk menyapa robot.',
+      );
+      control(tr('View projects', 'Lihat proyek'), () => {
+        arcade.close();
+        location.hash = 'proyek';
+      });
+      control(tr('Meet Michael', 'Profil Michael'), () => {
+        arcade.close();
+        location.hash = 'tentang';
+      });
+    }
+    request();
+  }
+  const open = () => {
+    if (arcade.open) return;
+    rotating = motion();
+    arcade.showModal();
+    document.body.classList.add('locked');
+    channel(0);
+    $('#arcade [data-exit]').focus({ preventScroll: true });
+  };
+  $('#invite').onclick = $('#station').onclick = open;
+  $('#arcade [data-exit]').onclick = () => arcade.close();
+  arcade.addEventListener('close', () => {
+    keys.clear();
+    play = 'idle';
+    player = goal = 96;
+    pressed = null;
+    look = 0;
+    excited = false;
+    if (!document.querySelector('dialog[open]')) document.body.classList.remove('locked');
     request();
   });
-  canvas.addEventListener('lostpointercapture', (e) => {
-    if (drag && e.timeStamp - drag.t > 80) vx = vy = 0;
-    drag = null;
+  arcade.onclick = (e) => {
+    const b = e.target.closest('[data-level]');
+    if (b) channel(+b.dataset.level);
+    if (e.target === arcade) {
+      const a = arcade.getBoundingClientRect();
+      if (e.clientX < a.left || e.clientX > a.right || e.clientY < a.top || e.clientY > a.bottom)
+        arcade.close();
+    }
+  };
+  function gaze(e, el) {
+    const r = el.getBoundingClientRect(),
+      u = (e.clientX - r.left) / r.width;
+    look = u < 0.4 ? -1 : u > 0.6 ? 1 : 0;
+    excited = true;
     request();
-  });
-  canvas.addEventListener('keydown', (e) => {
-    if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home'].includes(e.key)) return;
+  }
+  $('#station').onpointermove = (e) => gaze(e, crt);
+  function reset() {
+    look = 0;
+    excited = false;
+    request();
+  }
+  $('#station').onpointerleave = screen.onpointerleave = reset;
+  screen.onpointerdown = (e) => {
+    pressed = [e.clientX, e.clientY];
+    screen.setPointerCapture(e.pointerId);
+    move(e);
+  };
+  screen.onlostpointercapture = () => {
+    pressed = null;
+    request();
+  };
+  function move(e) {
+    if (tab === 2) {
+      gaze(e, screen);
+      return;
+    }
+    if (!pressed) return;
+    if (tab === 0) {
+      spinX += (e.clientY - pressed[1]) * 0.012;
+      spinY += (e.clientX - pressed[0]) * 0.012;
+      pressed = [e.clientX, e.clientY];
+    }
+    if (tab === 1 && play === 'running') {
+      const r = screen.getBoundingClientRect();
+      goal = ((e.clientX - r.left) * 192) / r.width;
+    }
+    request();
+  }
+  screen.onpointermove = move;
+  arcade.onkeydown = (e) => {
+    if (!e.key.startsWith('Arrow') || tab === 2) return;
     e.preventDefault();
-    vx = vy = 0;
-    if (e.key === 'Home') dx = dy = time = 0;
-    if (e.key === 'ArrowLeft') dy -= 0.21;
-    if (e.key === 'ArrowRight') dy += 0.21;
-    if (e.key === 'ArrowUp') dx -= 0.21;
-    if (e.key === 'ArrowDown') dx += 0.21;
+    if (tab === 1) {
+      keys.add(e.key);
+      if (!e.repeat) goal += e.key === 'ArrowLeft' ? -10 : e.key === 'ArrowRight' ? 10 : 0;
+    } else {
+      spinY += e.key === 'ArrowLeft' ? -0.18 : e.key === 'ArrowRight' ? 0.18 : 0;
+      spinX += e.key === 'ArrowUp' ? -0.18 : e.key === 'ArrowDown' ? 0.18 : 0;
+    }
     request();
-  });
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (!shown || e.pointerType !== 'mouse') return;
-      mx = (e.clientX / innerWidth) * 2 - 1;
-      my = (e.clientY / innerHeight) * 2 - 1;
-    },
-    { passive: true },
-  );
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (animate()) scroll = Math.min(1, window.scrollY / window.innerHeight);
-    },
-    { passive: true },
-  );
-  canvas.addEventListener('webglcontextlost', (e) => {
-    e.preventDefault();
-    fallback();
-  });
-  canvas.addEventListener('webglcontextrestored', init);
-  new IntersectionObserver(([entry]) => {
-    shown = entry.isIntersecting;
+  };
+  window.addEventListener('keyup', (e) => keys.delete(e.key));
+  function suspend() {
+    keys.clear();
+    if (play === 'running') {
+      play = 'pause';
+      showGameControls();
+    }
     request();
-  }).observe(mount);
-  new ResizeObserver(resize).observe(canvas);
-  new MutationObserver(request).observe(root, { attributeFilter: ['class'] });
-  new MutationObserver(request).observe(document.body, { attributeFilter: ['class'] });
-  document.addEventListener('visibilitychange', request);
-  media.addEventListener('change', request);
-  if ('IntersectionObserver' in window) init();
+  }
+  window.addEventListener('blur', suspend);
+  document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : request()));
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) request();
+  }).observe(crt);
+  for (const el of [root, document.body])
+    new MutationObserver(request).observe(el, { attributeFilter: ['class', 'lang'] });
+  reduced.addEventListener('change', request);
+  pixels(main, 0, companion);
+  request();
 })();

@@ -1,5 +1,5 @@
-PORTOFOLIO MICHAEL GOKMA TUA HUTAJULU · VERSI 4
-Panduan penggunaan dan pembaruan · 20 Desember 2026
+PORTOFOLIO MICHAEL GOKMA TUA HUTAJULU · VERSI 6
+Panduan penggunaan dan pembaruan · 23 Desember 2026
 
 MEMBUKA SITUS
 1. Pilih Ekstrak Semua pada ZIP, lalu buka index.html dari folder hasil ekstraksi.
@@ -13,21 +13,30 @@ MEMBUKA SITUS
    Navigasi ke situs luar dan verifikasi penerbit memerlukan internet.
    Tulis email hanya menyiapkan draf di aplikasi email perangkat.
 
-MENJELAJAHI VERSI 4
-- Di beranda, geser objek ke samping untuk memutar. Pada komputer, klik objek
-  atau fokuskan dengan Tab, lalu gunakan tombol panah. Home mengembalikan sudut.
-  Panah di bawahnya mengganti salah satu dari tiga bentuk yang tersedia.
-  Jika WebGL 2 tidak tersedia, situs menampilkan hasil render lokal. Penggantian
-  bentuk tetap berfungsi. Rotasi manual hanya tersedia saat mode 3D aktif.
-- Gunakan tombol jeda di sebelah lokasi untuk menghentikan gerak otomatis.
-  Situs mengikuti preferensi pengurangan gerak pada perangkat. Bila aktif,
-  tombol jeda disembunyikan dan navigasi tetap dapat digunakan.
+MENJELAJAHI VERSI 6
+- Klik komputer retro di beranda untuk membuka Pixel Lab. Di tab Orbit 3D,
+  putar objek dengan sentuhan, tetikus atau tombol panah. Ganti bentuk
+  mengubah permukaan objek, sedangkan Atur ulang mengembalikan sudut awal.
+- Di Panen bintang, tekan Mulai. Geser robot, ketuk posisi di layar, tahan
+  panah kiri atau kanan, atau gunakan tombol arah. Setiap ronde berlangsung
+  selama 25 detik permainan aktif. Jeda menghentikan waktu. Skor terbaik
+  disimpan di browser jika diizinkan. Tab Robot memberi akses cepat ke
+  proyek dan profil. Tekan Esc atau tombol silang untuk menutup Pixel Lab.
+- Gerak otomatis bisa dijeda lewat ikon di ujung deretan teknologi. Bila
+  pengurangan gerak sudah aktif di perangkat, tombol ini disembunyikan.
+  Animasi yang dikendalikan langsung seperti permainan masih bisa dicoba.
+  Pixel Lab membutuhkan Canvas 2D. Jika tidak tersedia, klik komputer akan
+  membuka pencarian cepat. Situs ini tidak memerlukan WebGL.
 - Tekan Ctrl+K di Windows atau Cmd+K di Mac untuk mencari proyek, bagian atau
   sertifikat. Pilih dengan panah dan Enter. Esc menutup dialog.
 - Geser bagian cerita, pilih nama proyek atau tekan panah untuk berganti
   proyek. Pengunjung dapat mencoba alur pengembalian TingMo, alokasi HKBP,
   pencatatan CatatUangKu dan durasi sewa LAJURA. Semua angka bersifat ilustratif.
   Interaksi demo tidak terhubung ke sistem asli dan tidak mencatat transaksi.
+- Pilih Alur sistem, kemudian pilih salah satu dari tiga tahap untuk melihat
+  bagaimana prosesnya berlangsung. Saat kembali ke Coba demo di proyek yang
+  sama, posisi simulasi dipertahankan. Memilih proyek atau bahasa lain akan
+  mengatur ulang simulasi. Data contoh hanya untuk ilustrasi.
 - Klik Baca studi kasus untuk melihat peran, masalah, keputusan dan kontribusi.
   Setiap proyek bisa dibuka dengan tautan seperti #project/tingmo.
 - Di daftar proyek pada desktop, arahkan kursor untuk melihat cuplikan.
@@ -37,7 +46,12 @@ MENJELAJAHI VERSI 4
   pilihan tersimpan jika penyimpanan browser diizinkan.
 - Coba Flutter di bagian teknologi. Empat hasil akan muncul. Tombol Semua
   menghapus pencarian dan kategori sekaligus sehingga tampil 10 proyek.
-  Gunakan tombol silang di kolom pencarian untuk mempertahankan kategori.
+  Saat filter aktif, tombol Lihat semua di sebelah jumlah hasil juga
+  menghapus pencarian dan kategori. Tombol silang di kolom pencarian
+  hanya menghapus teks dan mempertahankan kategori.
+- Pada layar yang cukup lebar dan tinggi, gunakan nomor di bagian Pengalaman
+  untuk langsung menuju salah satu dari enam kegiatan. Di ponsel, gulir seperti biasa.
+- Pilih ikon galeri atau daftar di bagian Sertifikat untuk membandingkan detail.
 - Sertifikat menampilkan 11 entri sejak awal. Ketuk gambar untuk memperbesar.
   Gunakan tombol panah atau geser ke samping saat gambar dalam ukuran normal.
   Navigasi mengikuti hasil pencarian atau kategori yang dipilih.
@@ -46,8 +60,8 @@ MENJELAJAHI VERSI 4
 ALTERNATIF DI WINDOWS POWERSHELL
 Buka PowerShell di folder tempat ZIP disimpan. Pilih folder tujuan baru.
 
-Expand-Archive -LiteralPath '.\Michael_Portfolio_V4.zip' -DestinationPath '.\Michael-V4'
-Start-Process '.\Michael-V4\index.html'
+Expand-Archive -LiteralPath '.\Michael_Portfolio_V6.zip' -DestinationPath '.\Michael-V6'
+Start-Process '.\Michael-V6\index.html'
 
 DOKUMEN
 CV dan portofolio di documents/ memakai awalan Michael_Gokma_Tua_Hutajulu_.
@@ -91,16 +105,22 @@ MENGUBAH ISI
   isinya. Pastikan id unik tanpa spasi dan gambar ada di images/. Tag yang
   didukung adalah mobile, backend, web, data dan team.
 - Empat entri pertama memiliki simulasi khusus. Bila mengganti id atau proyek
-  pilihan, sesuaikan stories, interactive(), illustration(), example() dan
+  pilihan, sesuaikan stories, getFlow(), interactive(), illustration(), example() dan
   setupExample() di js/main.js serta tautan pada bagian keahlian dan catatan.
   js/main.js juga mengelola navigasi, filter, pengalaman dan kontak.
 - js/credentials.js menyimpan satu entri untuk setiap kegiatan. Gunakan key
   unik. Letakkan img dan extra di images/, doc di documents/. Hanya gunakan
   verify bila penerbit memberikan tautan verifikasi. Bila mengganti key, cek
   data-award pada js/main.js. Gunakan konten tepercaya karena kartu memakai HTML.
-- js/sculpture.js memuat geometri, shader WebGL 2, pencahayaan, interaksi dan
-  gambar cadangan form-0.webp hingga form-2.webp. js/lake.js menggambar
-  garis gelombang pada bagian kontak.
+- js/sculpture.js menggambar robot, objek putar dan permainan. Komputer
+  menggunakan images/station.png. Layar berupa elemen canvas di HTML.
+- js/experience.js mengelola ilustrasi dan pilihan nomor pengalaman serta
+  tampilan sertifikat. Sesuaikan urutan icons jika urutan kegiatan berubah.
+- js/lake.js menggambar pola interaktif pada demo dan pemandangan bergaya
+  piksel yang terinspirasi Danau Toba. Animasi berhenti saat keluar layar.
+- images/social.jpg adalah gambar pratinjau saat tautan dibagikan.
+- Saat memperbarui CSS atau JavaScript, naikkan nomor versi di atribut href
+  dan src pada index.html agar pengunjung mendapat salinan terbaru.
 - base.css mengatur font, warna, navigasi dan tombol. sections.css mengatur
   setiap bagian halaman, animasi, layout seluler dan dialog. Masker foto
   disesuaikan untuk images/Michael.jpg. Sesuaikan clip-path jika foto berubah.

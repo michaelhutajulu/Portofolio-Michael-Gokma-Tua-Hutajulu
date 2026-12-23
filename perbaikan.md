@@ -1,38 +1,29 @@
-# Portofolio Michael Gokma Tua Hutajulu
+# Portofolio Michael Hutajulu V6
 
-Versi 4 · 20 Desember 2026
+23 Desember 2026 · Paket lengkap untuk GitHub Pages dan penggunaan lokal
 
-## Perubahan
+## Perubahan sejak V5
 
-| Bagian | Versi 3 | Versi 4 |
-| --- | --- | --- |
-| Beranda | Foto di tengah dan ilustrasi danau | Tata letak editorial gading, hitam, emas, potret dan bentuk 3D yang bisa diputar |
-| Gerakan | Animasi lanskap | Pencahayaan dan inersia objek, transisi judul, cuplikan proyek dan gelombang di kontak |
-| Studi kasus | Simulasi dalam dialog | Empat demo di halaman utama dan pembahasan lengkap dalam dialog |
-| Daftar proyek | Daftar atau kartu | Tambahan cuplikan saat kursor berhenti pada baris di komputer |
-| Galeri | Zoom dan navigasi | Fokus keyboard tetap tersedia saat berganti sertifikat setelah zoom |
-| Pada perangkat tanpa WebGL 2 | Latar statis | Tiga gambar lokal yang bisa diganti melalui panah |
+- [x] Desain ulang beranda dengan ilustrasi komputer retro, robot piksel dan monogram MH. Jalur utama pengunjung tetap menuju proyek dan unduhan CV.
+- [x] Pixel Lab dengan orbit 3D, dua variasi bentuk, permainan 25 detik dan navigasi lewat robot.
+- [x] Empat demo dengan contoh data lokal. TingMo menampilkan proses pengembalian, HKBP menampilkan pembagian penerimaan, CatatUangKu menghitung saldo dan LAJURA menghitung biaya sewa.
+- [x] Sepuluh proyek dapat ditemukan melalui pencarian, pilihan teknologi, kategori, daftar atau galeri. Lihat semua menghapus filter. Semua studi kasus dapat dibuka lewat tautan langsung.
+- [x] Foto profil, keahlian yang terhubung ke proyek, catatan teknis dan enam pengalaman. Pada layar lebar, ilustrasi mengikuti posisi baca.
+- [x] Sebelas entri sertifikat dengan mode daftar, galeri, zoom dan navigasi. Dua salinan untuk kegiatan PANDI ditampilkan dalam satu entri. Lencana AWS mengikuti sertifikat pelatihannya.
+- [x] Lanskap Danau Toba bergaya piksel di bagian kontak serta gambar pratinjau tautan yang baru.
+- [x] CV, portofolio PDF dan bukti sertifikat di folder documents sama dengan paket V5. Seluruh jalur berkas lama dipertahankan untuk kompatibilitas.
 
-## Pemeriksaan
+## Cara memeriksa hasil secara mandiri
 
-- [x] Perbandingan jalur berkas versi 3 dan 4, struktur ZIP dan validasi CRC.
-- [x] Pembukaan lokal dan server HTTP dalam subfolder.
-- [x] Tampilan 320 sampai 1920 piksel pada Chromium, bahasa Inggris dan Indonesia.
-- [x] Simulasi empat proyek, kontrol mouse, keyboard dan simulasi gestur geser.
-- [x] Sepuluh detail proyek, sebelas entri galeri, zoom dan tombol Esc.
-- [x] Pencarian Flutter menghasilkan empat proyek. Semua menghapus pencarian dan mengembalikan sepuluh proyek.
-- [x] Ganti bahasa, tema, tampilan daftar atau kartu, menu seluler dan pencarian cepat.
-- [x] Tautan langsung studi kasus, unduhan CV, keberadaan dokumen, gambar dan font lokal.
-- [x] Rotasi WebGL 2, jeda, pengurangan gerak dan fallback tanpa WebGL.
-- [x] Pemeriksaan otomatis aksesibilitas halaman utama dengan axe pada dua kombinasi tema dan lebar.
+1. Ekstrak semua file, buka index.html dan gunakan tombol EN atau ID. Unduh CV dan cek bahasa dokumen.
+2. Buka Pixel Lab, putar bentuk, mainkan satu ronde lalu tutup. Coba juga jeda animasi di baris teknologi.
+3. Pada TingMo, minta pengembalian lalu konfirmasi sebagai petugas. Stok bertambah setelah konfirmasi. Periksa dua mode tampilan di keempat demo.
+4. Pilih Flutter. Hasilnya empat proyek. Tekan Lihat semua untuk kembali ke sepuluh proyek. Uji pencarian cepat dengan Ctrl+K atau Cmd+K.
+5. Buka satu sertifikat, coba perbesar, lalu kembalikan ukuran dan pindah ke sertifikat berikutnya.
+6. Tinjau profil, dokumen dan informasi kontak sebelum publikasi. Baca README-UBAH-DATA.txt untuk petunjuk mengubah isi.
 
-## Cakupan dan batasan
+## Lingkup pengujian
 
-Pengujian memakai Chromium otomatis dengan ukuran layar dan input yang disimulasikan.
-WebGL diuji memakai perender perangkat lunak. Performa sebenarnya bergantung pada GPU.
-Belum diuji di perangkat fisik atau browser Safari dan Firefox. Pengujian otomatis
-tidak menjamin semua aspek aksesibilitas. Tautan pihak ketiga belum diverifikasi ulang.
-Tidak ada pesan atau email yang dikirim. Belum ada perubahan pada situs publik.
+Pengujian memakai Chromium, dokumen lokal dan HTTP dalam subfolder. Pemeriksaan ukuran halaman dilakukan pada 35 kombinasi lebar dan tinggi, dari 320 hingga 2560 piksel, dalam dua bahasa. Uji lain mencakup tampilan gelap, pengurangan gerak, input sentuh simulasi, pencarian, semua studi kasus, semua entri sertifikat, navigasi, unduhan CV dan satu ronde permainan.
 
-CV, portofolio PDF dan dokumen pendukung dipertahankan dari versi 3. Sebelum
-menerbitkan, tinjau data kontak, isi CV dan berkas yang diizinkan untuk publik.
+Pemeriksaan otomatis aksesibilitas pada halaman serta beberapa dialog belum mencakup seluruh kondisi penggunaan. Perangkat fisik, Safari, Firefox, layanan pihak ketiga dan pengiriman email belum diuji. Formulir membuka aplikasi email lokal. Tidak ada pesan yang dikirim otomatis. Paket ini belum diterbitkan ke GitHub Pages.

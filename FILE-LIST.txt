@@ -65,9 +65,12 @@ images/python.png
 images/simple-icons-license.txt
 images/smartpath.webp
 images/social.jpg
+images/station.png
 images/tingmo.png
+images/toba.png
 index.html
 js/credentials.js
+js/experience.js
 js/lake.js
 js/main.js
 js/projects.js

@@ -20,7 +20,12 @@
     } catch {}
   };
   const paths = {
-    orbit: 'M18 6.7a10 4.8 0 1 0 3.8 4.4M16.5 3.6 19 7l-3.8 1.7M6.5 17l2 3M17.5 17l-2 3',
+    orbit: 'M21 12a9 9 0 1 1-9-9M16 3h5v5M12 12l9-9M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+    bot: 'M4 6h16v13H4zM12 3v3M2 10v5M22 10v5M8 11v2M16 11v2M10 16h4',
+    game: 'M7 6h10c3 0 5 9 5 12 0 3-4 2-6-2H8c-2 4-6 5-6 2C2 15 4 6 7 6M6 11h4M8 9v4M15 12h.3M18 10h.3',
+    enter: 'M3 10V4h6M15 4h6v6M21 14v6h-6M9 20H3v-6',
+    flow: 'M3 3h7v7H3zM14 14h7v7h-7zM14 3h7v7h-7zM6.5 10v7.5H14',
+    hand: 'M8 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v6c0 5-3 8-7 8-3 0-5-1-7-4l-3-5c-1-2 .8-3 2.2-1.8L8 14V9',
     check: 'M4 12l5 5L20 6',
     reset: 'M3 11a9 9 0 1 1 3 8M3 5v6h6',
     minus: 'M5 12h14',
@@ -87,12 +92,12 @@
     const dark = root.dataset.theme === 'dark';
     $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
     label($('#theme'), dark ? t('Light mode', 'Mode terang') : t('Dark mode', 'Mode gelap'));
-    $('meta[name="theme-color"]').content = dark ? '#121210' : '#f8f6f0';
+    $('meta[name="theme-color"]').content = dark ? '#171817' : '#f8f7f2';
   }
   $('#theme').onclick = (e) => {
     const flip = () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      remember('v4-theme', root.dataset.theme);
+      remember('v6-theme', root.dataset.theme);
       paintTheme();
     };
     if (!document.startViewTransition || !animateOK()) {
@@ -153,6 +158,7 @@
     const entries = projects.filter(
       (p) => (filter === 'all' || p.tags.includes(filter)) && projectMatches(p, query),
     );
+    $('#showEverything').hidden = !query.length && filter === 'all';
     $('#results').textContent =
       entries.length + t(' of ', ' dari ') + projects.length + t(' projects', ' proyek');
     $('button[data-clear="search"]').hidden = !search.value;
@@ -230,6 +236,11 @@
   focusArea.addEventListener('pointerleave', () => focusArea.style.setProperty('--pos', '0px'));
 
   search.oninput = catalog;
+  $('#showEverything').onclick = () => {
+    const allButton = $('[data-filter=all]');
+    allButton.click();
+    allButton.focus({ preventScroll: true });
+  };
   $('#layouts').onclick = (e) => {
     const btn = e.target.closest('[data-layout]');
     if (!btn || layout === btn.dataset.layout) return;
@@ -412,21 +423,188 @@
       display();
     }
   }
+  // Each diagram describes the same scenario as the adjacent sample. No requests or user data.
+  function getFlow(key) {
+    return {
+      tingmo: [
+        [
+          t('Resident', 'Warga'),
+          'Flutter',
+          t(
+            'A resident requests a return. If the request fails to send, the projector stays on loan.',
+            'Warga mengajukan pengembalian. Jika pengiriman gagal, proyektor tetap berstatus dipinjam.',
+          ),
+        ],
+        [
+          t('Review', 'Tinjauan'),
+          'Go / Gin · PostgreSQL',
+          t(
+            'The service records the request for review. The projector is still unavailable to other residents.',
+            'Layanan mencatat permintaan untuk diperiksa. Warga lain belum bisa meminjam proyektor.',
+          ),
+        ],
+        [
+          t('Stock', 'Stok'),
+          'Laravel',
+          t(
+            'An officer checks the equipment and approves the return. The projector is available to borrow again.',
+            'Petugas memeriksa kondisi barang dan menyetujui pengembalian. Proyektor siap dipinjam kembali.',
+          ),
+        ],
+      ],
+      hkbp: [
+        [
+          t('Weeks', 'Minggu'),
+          'Huria · React',
+          t(
+            'A treasurer records a week of transactions with the original labels used by the congregation.',
+            'Bendahara mencatat transaksi mingguan dengan nama sumber sesuai warta Huria.',
+          ),
+        ],
+        [
+          t('Mapping', 'Pemetaan'),
+          'Go · MongoDB',
+          t(
+            'Common categories group matching entries. The original labels let a treasurer trace a total back to its source.',
+            'Kategori baku menyatukan entri sejenis. Nama asli tetap tersedia untuk melacak asal setiap angka.',
+          ),
+        ],
+        [
+          t('Report', 'Laporan'),
+          'Huria · Pusat HKBP',
+          t(
+            'For regular income of Rp 4,000,000, Huria retains Rp 1,800,000 and Pusat receives Rp 2,200,000. Expenses are separate.',
+            'Dari Rp 4.000.000 penerimaan biasa, Rp 1.800.000 untuk Huria dan Rp 2.200.000 untuk Pusat. Pengeluaran dicatat terpisah.',
+          ),
+        ],
+      ],
+      catatuangku: [
+        [
+          t('Expense', 'Belanja'),
+          'Flutter',
+          t(
+            'The user records lunch as a Rp 25,000 expense on an Android phone.',
+            'Pengguna mencatat makan siang senilai Rp 25.000 sebagai pengeluaran di ponsel Android.',
+          ),
+        ],
+        [
+          t('Ledger', 'Catatan'),
+          t('On-device storage', 'Penyimpanan lokal'),
+          t(
+            'The transaction stays on this device. Recording works with no signal, and there is no cross-device sync.',
+            'Transaksi tersimpan di perangkat ini. Pencatatan tetap berjalan tanpa sinyal dan belum ada sinkronisasi antarperangkat.',
+          ),
+        ],
+        [
+          t('Balance', 'Saldo'),
+          'Dart',
+          t(
+            'The balance starts at Rp 1,250,000. After one lunch it shows Rp 1,225,000 without waiting for a server.',
+            'Saldo awal Rp 1.250.000. Setelah sekali makan siang, saldo menjadi Rp 1.225.000 tanpa menunggu server.',
+          ),
+        ],
+      ],
+      lajura: [
+        [
+          t('Dates', 'Tanggal'),
+          'Web · Flutter',
+          t(
+            'A renter picks a car and a rental period on either screen. Both clients need to refer to the same vehicle.',
+            'Penyewa memilih mobil dan lama sewa lewat salah satu layar. Kedua aplikasi harus merujuk ke mobil yang sama.',
+          ),
+        ],
+        [
+          t('Service', 'Layanan'),
+          'Node.js',
+          t(
+            'The two clients connect to a shared booking service. The local API address can be configured separately on each client.',
+            'Kedua aplikasi terhubung ke layanan pemesanan yang sama. Alamat API lokal bisa diatur terpisah di tiap aplikasi.',
+          ),
+        ],
+        [
+          t('Booking', 'Pesanan'),
+          'PostgreSQL',
+          t(
+            'The shared database connects the car to the booking period. Three days at Rp 300,000 per day should total Rp 900,000 on both screens.',
+            'Basis data mengaitkan mobil dengan periode pesanan. Tiga hari dengan tarif Rp 300.000 per hari seharusnya menghasilkan total Rp 900.000 pada kedua layar.',
+          ),
+        ],
+      ],
+    }[key];
+  }
   function showSlide(position, direction = 1) {
     index = (position + featured.length) % featured.length;
     const p = featured[index],
       story = stories[p.id],
-      host = $('#featured');
+      host = $('#featured'),
+      flow = getFlow(p.id);
     $('.showcase').setAttribute('aria-label', t('Selected projects', 'Proyek pilihan'));
     host.style.setProperty('--direction', direction);
-    host.innerHTML = `<div class="story"><div class="narrative">
-     <div class="mono">${p.name} &nbsp;/&nbsp; ${l(p.type)}</div>
-     <h3>${l(story[0])}</h3><p>${l(story[1])}</p>${stack(p)}
-     <a class="link" data-case="${p.id}" href="#project/${p.id}">${t('Read case study', 'Baca studi kasus')}${icon('ne')}</a></div>
-     <div class="tryframe" data-demo="${p.id}"><div class="halo" aria-hidden="true"></div>
-     <div id="tryout"></div>
-     <small class="meta">${t('Interactive demo · Sample data', 'Demo interaktif · Data contoh')}</small></div></div>`;
+    host.dataset.project = p.id;
+    host.innerHTML = `<div class="story">
+      <div class="narrative">
+        <div class="mono"><span>${digits(index + 1)}</span>${l(p.type)}</div>
+        <h3>${p.name}</h3>
+        <p class="by">${l(p.role).split(' · ')[0]}</p>
+        <h4>${l(story[0])}</h4><p>${l(story[1])}</p>
+        ${stack(p)}
+        <a class="pill primary" data-case="${p.id}" href="#project/${p.id}">${t('Read case study', 'Baca studi kasus')}${icon('ne')}</a>
+      </div>
+      <div class="tryframe" data-demo="${p.id}">
+       <canvas class="field" aria-hidden="true"></canvas>
+       <div class="switchview" role="group" aria-label="${t('Project view', 'Tampilan proyek')}">
+         <button aria-pressed="true" aria-controls="tryout" data-view="demo">${icon('play')}${t('Try demo', 'Coba demo')}</button>
+         <button aria-pressed="false" aria-controls="blueprint" data-view="flow">${icon('flow')}${t('System flow', 'Alur sistem')}</button>
+       </div>
+       <div class="workbench">
+        <div id="tryout"></div>
+        <div id="blueprint" hidden>
+          <div class="chain">${flow.map(([name], i) => `<button data-stop="${i}" aria-pressed="${i === 0}"><span>${digits(i + 1)}</span>${name}</button>`).join('')}</div>
+          <div class="explain" role="status" aria-atomic="true"><strong></strong><p></p></div>
+        </div>
+       </div>
+       <small class="meta"></small>
+     </div>
+    </div>`;
     interactive(p);
+    document.dispatchEvent(new CustomEvent('projectchange', { detail: index }));
+    const modes = all('.switchview button'),
+      nodes = all('.chain button'),
+      description = $('.tryframe > .meta');
+    function changeView(which) {
+      modes.forEach((b, i) => b.setAttribute('aria-pressed', String(i === which)));
+      $('#tryout').hidden = !!which;
+      $('#blueprint').hidden = !which;
+      description.textContent = which
+        ? t('Select a step to follow the data', 'Pilih tahap untuk menelusuri data')
+        : t('Interactive demo · Sample data', 'Demo interaktif · Data contoh');
+    }
+    function selectStop(i) {
+      nodes.forEach((b, num) => b.setAttribute('aria-pressed', String(i === num)));
+      const [, name, body] = flow[i];
+      $('.explain strong').textContent = name;
+      $('.explain p').textContent = body;
+      if (animateOK() && !$('#blueprint').hidden)
+        $('.explain').animate([{ opacity: 0.25, transform: 'translateY(8px)' }, {}], { duration: 320 });
+    }
+    for (const [buttons, handler] of [
+      [modes, changeView],
+      [nodes, selectStop],
+    ]) {
+      buttons.forEach((button, i) => {
+        button.onclick = () => handler(i);
+        button.onkeydown = (e) => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const next = (i + (e.key === 'ArrowLeft' ? -1 : 1) + buttons.length) % buttons.length;
+          handler(next);
+          buttons[next].focus({ preventScroll: true });
+        };
+      });
+    }
+    selectStop(0);
+    changeView(0);
     $('#slideNo').textContent = digits(index + 1) + ' / ' + digits(featured.length);
     $('#slideNo').setAttribute('aria-label', p.name);
     all('[data-slide]').forEach((b) =>
@@ -498,6 +676,8 @@
       'Lihat ' + projects.length + ' proyek',
     );
 
+    label($('[data-arrange=list]'), t('Certificate list', 'Daftar sertifikat'));
+    label($('[data-arrange=grid]'), t('Certificate gallery', 'Galeri sertifikat'));
     label($('[data-layout=list]'), t('List view', 'Tampilan daftar'));
     label($('[data-layout=grid]'), t('Card view', 'Tampilan kartu'));
     label($('[data-move="-1"]'), t('Previous certificate', 'Sertifikat sebelumnya'));
@@ -506,25 +686,25 @@
     label($('#quick'), t('Quick search (Ctrl / Cmd + K)', 'Pencarian cepat (Ctrl / Cmd + K)'));
     label(
       $('.avatar'),
-      t('About Michael · Available for internships', 'Tentang Michael · Terbuka untuk magang'),
+      t('Available for internships · About Michael', 'Terbuka untuk magang · Tentang Michael'),
     );
-    label($('#artPrev'), t('Previous sculpture', 'Bentuk sebelumnya'));
-    label($('#artNext'), t('Next sculpture', 'Bentuk berikutnya'));
     label(
-      $('#atelier canvas'),
-      t(
-        'Rotate by dragging or using arrow keys. Home resets the angle.',
-        'Geser atau gunakan tombol panah untuk memutar. Tekan Home untuk mengatur ulang.',
-      ),
+      $('#station'),
+      root.hasAttribute('data-simple')
+        ? t('Quick search', 'Pencarian cepat')
+        : t('Open Pixel Lab', 'Buka Pixel Lab'),
     );
-    $('#atelier img').alt = t(
-      'A sculptural loop of ribbed black metal and polished gold',
-      'Simpul logam hitam beralur dengan tepi keemasan',
+    label(
+      $('#invite'),
+      root.hasAttribute('data-simple')
+        ? t('Click me! Quick search', 'Coba klik! Pencarian cepat')
+        : t('Click me! Open Pixel Lab', 'Coba klik! Buka Pixel Lab'),
     );
+    label($('[data-exit]'), t('Close', 'Tutup'));
     label($('#prev'), t('Previous project', 'Proyek sebelumnya'));
     label($('#next'), t('Next project', 'Proyek selanjutnya'));
     $('#deckTabs').innerHTML = featured
-      .map((p, i) => `<button data-slide="${i}">${p.name}</button>`)
+      .map((p, i) => `<button data-slide="${i}"><small>${digits(i + 1)}</small>${p.name}</button>`)
       .join('');
     showSlide(index);
     $('#filters').innerHTML = Object.entries(categories)
@@ -1042,7 +1222,8 @@
 
   $('#lightbox').onclick = resizeImage;
   viewer.addEventListener('close', () => $('#lightbox').classList.remove('expanded'));
-  const syncLock = () => document.body.classList.toggle('locked', study.open || viewer.open || finder.open);
+  const syncLock = () =>
+    document.body.classList.toggle('locked', study.open || viewer.open || finder.open || $('#arcade').open);
   const openDialog = (dlg) => {
     if (!dlg.open) dlg.showModal();
     syncLock();
@@ -1253,7 +1434,7 @@
     }
   };
   function toggleFind() {
-    if (study.open || viewer.open) return;
+    if (study.open || viewer.open || $('#arcade').open) return;
     if (finder.open) {
       finder.close();
       return;
@@ -1342,7 +1523,7 @@
     observer?.disconnect();
     if (animateOK())
       all(
-        '.section-top,.split,.bio,#roles article,.showcase,#certs article,.profilePortrait,.contactGrid',
+        '.section-top,.split,.bio,#roles article,.showcase,#certs article,.profilePortrait,.contactGrid,.journey h2',
       ).forEach((el) => observer?.observe(el));
   }
   const timeFormat = new Intl.DateTimeFormat('en-GB', {
